@@ -4,17 +4,21 @@ import Pic from '../components/Pic.astro';
 import Shot from '../components/Shot.astro';
 import Versions from '../components/Versions.astro';
 import Contact from '../components/Contact.astro';
-import { inkOn, latest, work, works, niches, type Niche } from '../data/works';
+import Logo from '../components/Logo.astro';
+import { inkOn, picks, work, works, niches, type Niche } from '../data/works';
 import { packages, site } from '../data/site';
 
-const rows = [0, 1, 2].map((r) => works.slice(latest.length).filter((_, i) => i % 3 === r));
+const rows = [0, 1, 2].map((r) => works.filter((_, i) => i % 3 === r));
+// The middle row drifts the other way, so its next best pieces have to wait at the far end.
+rows[1].push(...rows[1].splice(5).reverse());
+const slots = Math.max(...packages.map((p) => p.shown.length));
 const study = work('who-he-really-is');
 
 const services: { niche: Niche; color: string; fan: string[]; text: string }[] = [
-  { niche: 'podcasts', color: '#ff3b2f', fan: ['the-matrix', 'saad-lamjarred'], text: 'Two faces and one quote worth stopping for.' },
+  { niche: 'podcasts', color: '#ff3b2f', fan: ['saad-lamjarred', '500-days-left', 'the-matrix'], text: 'Two faces and one quote worth stopping for.' },
   { niche: 'documentaries', color: '#7b3ff2', fan: ['ynw-melly', 'the-art-of-becoming', 'who-he-really-is'], text: 'The whole case in one frame, with a question in the middle.' },
-  { niche: 'self-improvement', color: '#ff9417', fan: ['nice-guys', 'gaslighting', 'strong-mind'], text: 'An inner struggle turned into something you can see.' },
-  { niche: 'finance', color: '#14c964', fan: ['one-dm', 'channel-growth', 'ten-million'], text: 'Numbers with a human reaction next to them.' },
+  { niche: 'self-improvement', color: '#ff9417', fan: ['nice-guys', 'strong-mind', 'gaslighting'], text: 'An inner struggle turned into something you can see.' },
+  { niche: 'finance', color: '#14c964', fan: ['mega-yacht', 'channel-growth', 'ten-million'], text: 'Numbers with a human reaction next to them.' },
   { niche: 'technology', color: '#1f6bff', fan: ['gaming-box', 'ps5-memory', 'ai-is-taking-over'], text: 'The product, and why anyone should care.' },
   { niche: 'gaming', color: '#ff5cad', fan: ['minecraft-hardcore', 'live-reaction', 'ghost-of-tsushima'], text: 'The creator placed inside the game’s own light.' },
 ];
@@ -26,7 +30,7 @@ const headline = ['Thumbnails', 'that', 'get', 'the', 'click.'];
   schema={{
     '@graph': [
       { '@type': 'WebSite', name: 'byreda.art', alternateName: ['Reda Art', 'By Reda'], url: `${site.url}/` },
-      { '@type': 'Person', name: site.name, alternateName: ['Reda Art', 'redapng'], jobTitle: 'YouTube thumbnail designer', url: `${site.url}/`, image: `${site.url}/logo.png`, email: site.email, sameAs: [site.instagram, site.x], homeLocation: { '@type': 'Country', name: 'Morocco' } },
+      { '@type': 'Person', name: site.name, alternateName: ['Reda Art', 'redapng'], jobTitle: 'YouTube thumbnail designer', url: `${site.url}/`, image: `${site.url}/logo.png`, email: site.email, sameAs: [site.instagram, site.x], homeLocation: { '@type': 'Country', name: 'Morocco' }, makesOffer: packages.map((p) => ({ '@type': 'Offer', name: p.name, description: `${p.items.join('. ')}.`, price: p.price, priceCurrency: 'USD', url: `${site.url}/#prices` })) },
     ],
   }}
 >
@@ -54,12 +58,12 @@ const headline = ['Thumbnails', 'that', 'get', 'the', 'click.'];
     </section>
   </div>
 
-  <section id="latest" class="latest">
+  <section id="best" class="picks">
     <div class="intro">
-      <h2>Latest work</h2>
-      <p>Fresh off my desk this month.</p>
+      <h2>Best work</h2>
+      <p>Only have a minute? Look at these five. <a href="/work/">See all {works.length} projects</a></p>
     </div>
-    {latest.map((w) => <Shot work={w} sizes="(min-width: 900px) 56vw, 100vw" />)}
+    {picks.map((w, i) => <Shot work={w} sizes={`(min-width: 900px) ${i ? 32 : 64}vw, 100vw`} />)}
   </section>
 
   <section id="services" class="services">
@@ -86,6 +90,35 @@ const headline = ['Thumbnails', 'that', 'get', 'the', 'click.'];
     <Versions work={study} sizes="(min-width: 1100px) 75vw, 100vw" />
   </section>
 
+  <section id="prices" class="offer">
+    <h2>What it costs</h2>
+    <ul class="prices">
+      {packages.map((p) => (
+        <li class:list={{ recommended: p.recommended }}>
+          <h3>{p.name}{p.recommended && <span>Recommended</span>}</h3>
+          <p class="price">${p.price} <span>${(p.price / p.shown.length).toFixed(2).replace('.00', '')} per thumbnail</span></p>
+          <div class="slots" aria-hidden="true">
+            {Array.from({ length: slots }, (_, i) => <span>{p.shown[i] && <Pic src={work(p.shown[i]).image} alt="" sizes="100px" />}</span>)}
+          </div>
+          <ul>{p.items.map((i) => <li>{i}</li>)}</ul>
+          <p>{p.ideal}</p>
+          <a class="button" href="#contact" data-package={p.name}>Choose {p.name}</a>
+        </li>
+      ))}
+    </ul>
+    <p class="small">Prices are in US dollars. We agree on the final price before any work starts. See <a href="/terms">terms</a> and <a href="/refunds">refunds</a>.</p>
+  </section>
+
+  <section class="terms">
+    <h2>How it goes</h2>
+    <ol>
+      <li><h3>Brief</h3><p>You send the title, the idea, references and any photos or footage.</p></li>
+      <li><h3>Concept</h3><p>I choose a direction based on the hook and the viewer you want.</p></li>
+      <li><h3>Design</h3><p>I build it: cutouts, light, grading, lettering. Then I check it at phone size.</p></li>
+      <li><h3>Delivery</h3><p>You get the final file, plus the revisions in your package. 24-hour delivery is available.</p></li>
+    </ol>
+  </section>
+
   <section id="about" class="me">
     <h2>I’m Reda, a creative designer from Morocco.</h2>
     <ul class="facts">
@@ -100,36 +133,12 @@ const headline = ['Thumbnails', 'that', 'get', 'the', 'click.'];
       <p>I love turning ideas into visuals that make people stop scrolling, feel something, and remember what they saw.</p>
       <p>But design is only one part of what I do. I’m also fascinated by technology, AI, creative tools, and building things on the internet.</p>
       <p>I’m always experimenting, learning something new, and looking for ways to turn ideas into reality.</p>
+      <p><a class="button" href="/identity">See my visual identity</a></p>
     </div>
     <p class="closing">
       <span>Still figuring things out, still building, and definitely not done yet.</span>
-      <svg viewBox="122 85 54 78" aria-hidden="true"><path d="M125 103h4v4h4v3.5h4v3.5h4v3.5h4v3.5h4v4h4v3h4v4h4v4h-12v8h4v7h4v9h-8v-7h-4v-7h-4v-6h-4v3h-4v4h-4v4h-4z" /><path class="rays" d="M153.6 88l-6 16.6M171.6 97.8l-15.2 12.4" /></svg>
+      <Logo />
     </p>
-  </section>
-
-  <section class="terms">
-    <div>
-      <h2>How it goes</h2>
-      <ol>
-        <li><h3>Brief</h3><p>You send the title, the idea, references and any photos or footage.</p></li>
-        <li><h3>Concept</h3><p>I choose a direction based on the hook and the viewer you want.</p></li>
-        <li><h3>Design</h3><p>I build it: cutouts, light, grading, lettering. Then I check it at phone size.</p></li>
-        <li><h3>Delivery</h3><p>You get the final file, plus the revisions in your package. 24-hour delivery is available.</p></li>
-      </ol>
-    </div>
-    <div id="prices">
-      <h2>What it costs</h2>
-      <ul class="prices">
-        {packages.map((p) => (
-          <li>
-            <h3>{p.name}</h3>
-            <p class="price">{p.price}</p>
-            <ul>{p.items.map((i) => <li>{i}</li>)}</ul>
-          </li>
-        ))}
-      </ul>
-      <p class="small">Prices are in US dollars. We agree on the final price before any work starts. See <a href="/terms">terms</a> and <a href="/refunds">refunds</a>.</p>
-    </div>
   </section>
 
   <Contact />

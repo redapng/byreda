@@ -1,11 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { validate, mailto } from '../src/data/inquiry.ts';
+import { validate, mailto, projectTypes } from '../src/data/inquiry.ts';
 
-const good = { name: 'Test Person', email: 'test@example.com', type: 'One thumbnail', budget: '', message: 'Lighthouses & storms?\nOut next week, 100% ready.' };
+const good = { name: 'Test Person', email: 'test@example.com', type: 'Single Thumbnail', budget: '', message: 'Lighthouses & storms?\nOut next week, 100% ready.' };
 
 test('accepts a valid inquiry and rejects bad fields', () => {
-  assert.deepEqual(validate(good).errors, {});
+  for (const type of projectTypes) assert.deepEqual(validate({ ...good, type }).errors, {}, type);
   for (const [field, value] of [['name', ''], ['email', 'nope'], ['type', 'x'], ['budget', 'free'], ['message', 'short'], ['message', 'x'.repeat(1501)]])
     assert.ok(field in validate({ ...good, [field]: value }).errors, field);
 });

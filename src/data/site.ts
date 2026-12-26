@@ -19,10 +19,26 @@ export const legal: Record<'name' | 'address' | 'cndp' | 'retention' | 'payment'
   law: null, // governing law and courts
 };
 
-export const updated = '22 December 2026';
+export const updated = '26 December 2026';
 
+// `shown` lights up one slot per thumbnail in the package on the price cards.
 export const packages = [
-  { name: 'Quick Hit', price: '$35', items: ['1 thumbnail', '2 revisions', 'Checked at phone size'] },
-  { name: 'Creator Pack', price: '$180', items: ['8 thumbnails', 'One consistent visual style', 'Priority delivery'] },
-  { name: 'Feature Design', price: '$350', items: ['A hero thumbnail concept', 'Advanced photo manipulation', 'Full strategy direction'] },
+  {
+    name: 'Single Thumbnail', price: 20,
+    items: ['1 custom YouTube thumbnail', '2 revisions', 'High-quality, attention-grabbing design', 'YouTube-ready resolution'],
+    ideal: 'Ideal for creators who need one thumbnail.',
+    shown: ['teapot'],
+  },
+  {
+    name: 'Creator Pack', price: 70, recommended: true,
+    items: ['4 custom YouTube thumbnails', '2 revisions per thumbnail', 'Consistent visual identity across all thumbnails', 'Priority workflow'],
+    ideal: 'Ideal for creators who upload regularly.',
+    shown: ['eighteen-governorates', 'desert-lookout', 'planting-day', 'who-won-the-car'],
+  },
+  {
+    name: 'Growth Pack', price: 130,
+    items: ['8 custom YouTube thumbnails', '2 revisions per thumbnail', 'Consistent branding and visual direction', 'Priority delivery and communication'],
+    ideal: 'Ideal for established creators who need consistent thumbnail production.',
+    shown: ['the-matrix', '500-days-left', 'saad-lamjarred', 'nice-guys', 'ai-wont-save-you', 'she-couldnt-quit', 'one-dm', 'eminem-lawsuit'],
+  },
 ];

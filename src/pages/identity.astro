@@ -1,0 +1,94 @@
+---
+import Base from '../layouts/Base.astro';
+import Pic from '../components/Pic.astro';
+import Logo from '../components/Logo.astro';
+import { work } from '../data/works';
+import banner from '../assets/brand/x-banner.png';
+
+const lit = work('ai-wont-save-you');
+const feed = ['the-matrix', 'ynw-melly', 'strong-mind', 'ghost-of-tsushima', 'saad-lamjarred', 'the-art-of-becoming', 'kitchen-chaos', 'minecraft-hardcore', 'nice-guys', 'eminem-lawsuit', 'too-spicy', 'channel-growth', 'live-reaction', 'teapot'].map(work);
+const rules = work('500-days-left');
+const small = work('she-couldnt-quit');
+const styles = [
+  { name: 'Quiet wall', text: 'For podcasts, documentaries and self-improvement. The person is the story, so the background steps back.', shown: ['gaslighting', 'the-matrix', 'saad-lamjarred', 'ai-wont-save-you'] },
+  { name: 'Full scene', text: 'For gaming, food, vlogs and challenges. The place is the story, so it fills the frame with colour.', shown: ['too-spicy', 'ghost-of-tsushima', 'who-won-the-car', 'minecraft-hardcore'] },
+];
+const colors = [
+  { name: 'Black', hex: '#000000', on: '#fff', text: 'Does most of the work.' },
+  { name: 'Click yellow', hex: '#FFE400', on: '#000', text: 'Marks the one thing to click.' },
+  { name: 'Alarm red', hex: '#FF0000', on: '#000', text: 'One word that warns.' },
+  { name: 'White', hex: '#FFFFFF', on: '#000', text: 'Every other word.' },
+];
+---
+<Base
+  title="Visual identity | byreda.art"
+  description="How Reda’s YouTube thumbnails get their look: one idea, a few rules, two styles, and the logo, colours and type behind byreda.art."
+  image={lit.image}
+  imageAlt={lit.alt}
+>
+  <div class="identity">
+    <div class="show">
+      <section class="hero">
+        <h1>Be the one they click</h1>
+        <div class="who"><p>This is my visual identity, and it comes from one idea. A thumbnail never hangs alone. It sits in a feed, next to everything else fighting for the same click.</p></div>
+      </section>
+      <ul class="feed">
+        <li class="lit"><a href={`/work/${lit.slug}`}><Pic src={lit.image} alt={lit.alt} sizes="(min-width: 700px) 32vw, 64vw" loading="eager" fetchpriority="high" /></a><Logo /></li>
+        {feed.map((w) => <li><a href={`/work/${w.slug}`}><Pic src={w.image} alt={w.alt} sizes="(min-width: 700px) 16vw, 32vw" /></a></li>)}
+      </ul>
+    </div>
+
+    <section class="rules">
+      <h2>One word gets the colour</h2>
+      <Pic src={rules.image} alt={rules.alt} sizes="(min-width: 900px) 64vw, 100vw" />
+      <ul>
+        <li><h3>Face first</h3><p>One face, or two against each other, as big as the frame allows.</p></li>
+        <li><h3>A few big words</h3><p>Shorter than the video title, so you get it at a glance.</p></li>
+        <li><h3>One coloured word</h3><p>Red to warn, yellow to tease. The rest stays white.</p></li>
+      </ul>
+    </section>
+
+    <section class="phone">
+      <h2>Checked at phone size</h2>
+      <p>Same picture, three sizes. The smallest is the hardest test, so the faces and the words have to survive there.</p>
+      <div class="sizes">
+        <Pic src={small.image} alt={small.alt} sizes="60vw" />
+        <Pic src={small.image} alt="" sizes="26vw" />
+        <Pic src={small.image} alt="" sizes="14vw" />
+      </div>
+    </section>
+
+    <section class="styles" aria-label="Two styles">
+      {styles.map((s) => (
+        <div>
+          <h2>{s.name}</h2>
+          <p>{s.text}</p>
+          <ul>{s.shown.map(work).map((w) => <li><a href={`/work/${w.slug}`}><Pic src={w.image} alt={w.alt} sizes="(min-width: 900px) 24vw, 48vw" /></a></li>)}</ul>
+        </div>
+      ))}
+    </section>
+
+    <section class="kit">
+      <h2>My own brand plays by the same rules</h2>
+      <ul class="logos" aria-label="Logo on black, logo on white, cursor on yellow">
+        <li><Logo full /></li>
+        <li><Logo full /></li>
+        <li><Logo /></li>
+      </ul>
+      <ul class="swatches">
+        {colors.map((c) => <li style={`--c:${c.hex};--on:${c.on}`}><div><h3>{c.name}</h3><p>{c.hex}</p><p>{c.text}</p></div></li>)}
+      </ul>
+      <div class="voices">
+        <div><p class="loud">Get the click</p><p>Anybody ExtraBold, for headlines.</p></div>
+        <div><p class="calm">I fit your whole story into one small picture.</p><p>Hanken Grotesk, for everything else.</p></div>
+      </div>
+      <Pic src={banner} alt="Banner for X: the line “Thumbnails that get the click.” next to a dark feed with one yellow tile" sizes="100vw" />
+    </section>
+
+    <section class="ask">
+      <h2>Now let’s do yours</h2>
+      <p>The Creator and Growth packs keep one look across all your thumbnails, so your videos look like they belong together.</p>
+      <p class="go"><a class="button" href="/#contact">Start a project</a> <a href="/#prices">See prices</a></p>
+    </section>
+  </div>
+</Base>

@@ -8,7 +8,7 @@ import { packages, site } from '../data/site';
   <h2>Ordering</h2>
   <p>Sending a message is not an order and commits you to nothing. Work starts once we have agreed in writing, by email or chat, on what you need, the price and the delivery date.</p>
   <h2>Prices</h2>
-  <ul>{packages.map((p) => <li>{p.name}, {p.price}: {p.items.join(', ').toLowerCase()}</li>)}</ul>
+  <ul>{packages.map((p) => <li>{p.name}, ${p.price}: {p.items.join('. ')}.</li>)}</ul>
   <p>Prices are in US dollars. The price we agree on is the price you pay. Extra work is quoted before it begins.</p>
   <h2>Payment</h2>
   <p>This website takes no payments. <Fact of="payment" missing="payment method and schedule" />.</p>

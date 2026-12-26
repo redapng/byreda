@@ -13,4 +13,4 @@ interface Props {
 const { src, sizes = '168px', ...rest } = Astro.props;
 const width = Math.min(1920, src.width);
 ---
-<Image {...rest} src={src} width={width} height={Math.round((width * src.height) / src.width)} widths={[336, 640, 828, 1280, width]} sizes={sizes} format="webp" quality={76} />
+<Image {...rest} src={src} width={width} height={Math.round((width * src.height) / src.width)} widths={[336, 640, 828, 1280, width]} sizes={sizes} format="webp" quality={82} />

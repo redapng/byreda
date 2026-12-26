@@ -1,5 +1,5 @@
 ---
-import { site } from '../data/site';
+import { packages, site } from '../data/site';
 import { budgets, projectTypes } from '../data/inquiry';
 ---
 <section id="contact" class="contact">
@@ -13,7 +13,7 @@ import { budgets, projectTypes } from '../data/inquiry';
     <div class="field"><label for="name">Name</label><input id="name" name="name" autocomplete="name" maxlength="80" required aria-describedby="name-error" /><p class="error" id="name-error"></p></div>
     <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" spellcheck="false" required aria-describedby="email-error" /><p class="error" id="email-error"></p></div>
     <div class="field"><label for="type">What do you need?</label>
-      <select id="type" name="type" required aria-describedby="type-error"><option value="">Choose one</option>{projectTypes.map((t) => <option>{t}</option>)}</select><p class="error" id="type-error"></p></div>
+      <select id="type" name="type" required aria-describedby="type-error"><option value="">Choose one</option>{packages.map((p) => <option value={p.name}>{p.name}, ${p.price}</option>)}{projectTypes.slice(packages.length).map((t) => <option>{t}</option>)}</select><p class="error" id="type-error"></p></div>
     <div class="field"><label for="budget">Budget (optional)</label>
       <select id="budget" name="budget" aria-describedby="budget-error"><option value="">Not sure yet</option>{budgets.map((b) => <option>{b}</option>)}</select><p class="error" id="budget-error"></p></div>
     <div class="field wide"><label for="message">The video: title, idea, links</label><textarea id="message" name="message" rows="6" maxlength="1500" required aria-describedby="message-error"></textarea><p class="error" id="message-error"></p></div>
@@ -44,6 +44,14 @@ import { budgets, projectTypes } from '../data/inquiry';
   form.addEventListener('input', (e) => {
     const f = (e.target as HTMLInputElement).name;
     if (input(f)?.getAttribute('aria-invalid')) mark(validate(values()).errors, f);
+  });
+
+  // A price card sends its package along to the form.
+  document.addEventListener('click', (e) => {
+    const chosen = (e.target as Element).closest<HTMLElement>('[data-package]')?.dataset.package;
+    if (!chosen) return;
+    input('type').value = chosen;
+    mark({}, 'type');
   });
 
   form.addEventListener('submit', (e) => {

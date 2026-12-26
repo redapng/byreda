@@ -1,5 +1,7 @@
-export const projectTypes = ['One thumbnail', 'A pack of thumbnails', 'Feature design', 'Something else'];
-export const budgets = ['Under $50', '$50 to $200', '$200 to $500', 'More than $500'];
+import { packages } from './site.ts';
+
+export const projectTypes = [...packages.map((p) => p.name), 'Something else'];
+export const budgets = ['Under $50', '$50 to $150', '$150 to $300', 'More than $300'];
 
 export type Inquiry = { name: string; email: string; type: string; budget: string; message: string };
 export type Errors = Partial<Record<keyof Inquiry, string>>;

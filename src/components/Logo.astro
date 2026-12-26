@@ -1,0 +1,9 @@
+---
+// The cursor from the logo, or the whole logo with its R. The cursor takes the text colour.
+interface Props { full?: boolean }
+const { full } = Astro.props;
+---
+<svg class="logo" viewBox={full ? '16 29 160 133' : '122 85 54 78'} aria-hidden="true">
+  {full && <path class="letter" fill-rule="evenodd" d="M36.6 31.6H109C130 31.6 142 42.4 142 60C142 78.4 128 93.2 106.6 95.4L120 111V141.6H111.2L78.4 96.6H54L47 141.6H18.4ZM60.4 51.8L56.2 77H94C105 77 111.4 72.4 111.4 62.4C111.4 55 107 51.8 97 51.8Z" />}
+  <path d="M125 103h4v4h4v3.5h4v3.5h4v3.5h4v3.5h4v4h4v3h4v4h4v4h-12v8h4v7h4v9h-8v-7h-4v-7h-4v-6h-4v3h-4v4h-4v4h-4z" /><path class="rays" d="M153.6 88l-6 16.6M171.6 97.8l-15.2 12.4" />
+</svg>

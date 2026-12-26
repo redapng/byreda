@@ -28,6 +28,7 @@ const full = await getImage({ src: work.image, width: 1200, format: 'jpg' });
       <div>
         <p class="note">{work.note}</p>
         <p><a href={`/work/?niche=${work.niche}`}>{niches[work.niche]}</a></p>
+        <p class="go"><a class="button" href="/#contact">Get one like this</a> <a href="/#prices">See prices</a></p>
       </div>
       <figure>
         <Pic src={work.image} alt={work.alt} />
