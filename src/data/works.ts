@@ -16,6 +16,7 @@ const files = import.meta.glob<ImageMetadata>('../assets/work/*.webp', { eager: 
 /** To add a project: save `slug-1.webp` (then -2, -3 for versions) at 1920px wide in assets/work and add a line below. */
 const entries: [slug: string, title: string, niche: Niche, tint: string, alt: string, note: string][] = [
   // Newest first: the first two lead the home page under "Latest work".
+  ['ai-wont-save-you', 'AI Won’t Save You', 'podcasts', '#ff0000', 'A smiling woman in a navy blazer on a dark background, beside the words AI Won’t Save You', 'A concept for an HR L&D Podcast episode. A warning next to a calm smile makes you wonder what she knows.'],
   ['ai-banega-teacher', 'AI Banega Teacher?', 'podcasts', '#f5dc00', 'A man and a woman face each other with a robot in a graduation cap between them, above the words AI Banega Teacher?', 'A concept for a Vividh Talks episode: will AI become the teacher? Tried with the host and the guest, then with the guest alone.'],
   ['500-days-left', '500 Days Left', 'podcasts', '#e80000', 'Two men stare at each other across a dark background, with the words 500 Days Left between them', 'A concept for The Beyond Tomorrow Podcast. The red number starts a countdown and the two faces make it tense.'],
   ['number-one-badge99', '#1 Badge99', 'gaming', '#f2b705', 'A gamer in headphones looks amazed beside a glowing ice character reaching for a diamond, above a gold bar reading #1 Badge99', 'A concept for a Badge 99 Free Fire video. The gold bar works like a leaderboard, so the win reads before the title does.'],
