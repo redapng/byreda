@@ -7,6 +7,7 @@ import Contact from '../components/Contact.astro';
 import Logo from '../components/Logo.astro';
 import { inkOn, picks, work, works, niches, type Niche } from '../data/works';
 import { packages, site } from '../data/site';
+import reda from '../assets/brand/reda.jpg';
 
 const rows = [0, 1, 2].map((r) => works.filter((_, i) => i % 3 === r));
 // The middle row drifts the other way, so its next best pieces have to wait at the far end.
@@ -121,6 +122,7 @@ const headline = ['Thumbnails', 'that', 'get', 'the', 'click.'];
 
   <section id="about" class="me">
     <h2>I’m Reda, a creative designer from Morocco.</h2>
+    <Pic class="portrait" src={reda} alt="Reda, in a black jacket, looking straight at the camera" sizes="(min-width: 900px) 40vw, 100vw" />
     <ul class="facts">
       <li>Based in Morocco 🇲🇦</li>
       <li>Creating since December 2024</li>

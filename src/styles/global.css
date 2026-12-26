@@ -200,6 +200,8 @@ section[id], div[id] { scroll-margin-top: 32px; }
 /* About: the logo's cursor slides in and clicks the last line */
 .me { --ground: #000; --ink: #fff; background: var(--ground); color: var(--ink); margin-top: var(--gap); padding: clamp(64px, 9vw, 140px) var(--edge); display: grid; gap: clamp(36px, 5vw, 80px); overflow: clip; }
 .me h2 { font-size: clamp(2.7rem, 8vw, 8.5rem); }
+/* The photo is almost as dark as the section, so fading its edges lets the face come out of the black. */
+.portrait { mask: linear-gradient(transparent, #000 12% 72%, transparent 98%), linear-gradient(90deg, transparent, #000 14% 86%, transparent); mask-composite: intersect; }
 .facts { display: grid; align-content: start; font-weight: 700; }
 .facts li { padding: 14px 0; border-top: 1px solid #5a5a5a; }
 .story { display: grid; gap: 1.1em; max-width: 36em; }
@@ -210,8 +212,12 @@ section[id], div[id] { scroll-margin-top: 32px; }
 .letter { fill: var(--ink); }
 .rays { stroke: currentcolor; stroke-width: 5.6; }
 @media (min-width: 900px) {
-  .me { grid-template-columns: 4fr 7fr; }
-  .me :is(h2, .closing) { grid-column: 1 / -1; }
+  .me { grid-template-columns: 5fr 7fr; grid-template-rows: auto auto 1fr; }
+  .me h2 { grid-area: 1 / 2; align-self: end; }
+  .portrait { grid-area: 1 / 1 / span 2; }
+  .facts { grid-area: 3 / 1; }
+  .story { grid-area: 2 / 2 / span 2; }
+  .closing { grid-column: 1 / -1; }
 }
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
