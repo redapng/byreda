@@ -5,7 +5,7 @@ import { site } from '../data/site';
 const request = (subject: string) => `mailto:${site.email}?subject=${encodeURIComponent(subject)}`;
 ---
 <Legal title="Privacy" description="What this site collects when you write to Reda, why, who handles it and how to have it deleted.">
-  <p>If you only look around, this site collects nothing about you beyond the technical logs any web host needs. If you send a message, I receive what you typed and use it to answer you.</p>
+  <p>If you only look around, this site collects nothing about you beyond the technical logs any web host needs, plus visit counts if you accept Google Analytics (see the cookies page). If you send a message, I receive what you typed and use it to answer you.</p>
 
   <h2>Who is responsible</h2>
   <p>Reda, thumbnail designer in Morocco. Full name or business name: <Fact of="name" missing="legal name" />. Address: <Fact of="address" missing="postal address" />. Privacy contact: <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
@@ -17,6 +17,7 @@ const request = (subject: string) => `mailto:${site.email}?subject=${encodeURICo
     <tbody>
       <tr><td>What you write in your email: name, address, what you need, and a budget if you choose to give one</td><td>To answer your inquiry and prepare a proposal</td><td>Steps you asked for before a possible contract</td></tr>
       <tr><td>Standard server logs, including IP addresses</td><td>Security and operation of the site, kept by the hosting provider</td><td>Legitimate interest in running a secure site</td></tr>
+      <tr><td>Visit counts: pages opened, country, device and how you arrived</td><td>To see how many people visit the site</td><td>Your consent, given or refused on the banner</td></tr>
     </tbody>
   </table>
   <p>I do not sell data, build profiles, send newsletters or make automated decisions about you. Please leave sensitive personal information out of your message.</p>
@@ -28,6 +29,7 @@ const request = (subject: string) => `mailto:${site.email}?subject=${encodeURICo
   <ul>
     <li><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a> hosts the site and logs visitor IP addresses for security.</li>
     <li><a href="https://policies.google.com/privacy">Google</a> provides my email inbox (Gmail).</li>
+    <li><a href="https://policies.google.com/privacy">Google</a> runs Google Analytics for visit counts, only if you accept.</li>
   </ul>
   <p>These companies may process data outside Morocco and the European Economic Area, including in the United States. If you write to me on WhatsApp, Instagram or X, their own privacy policies apply there.</p>
 

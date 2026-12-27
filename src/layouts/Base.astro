@@ -25,13 +25,15 @@ const ogUrl = new URL(og.src, Astro.site).href;
 const page = { '@context': 'https://schema.org', '@type': 'WebPage', url: canonical, name: title, primaryImageOfPage: { '@type': 'ImageObject', url: ogUrl, width: 1200, height: Number(og.attributes.height) } };
 const ld = (data: object) => JSON.stringify(data).replace(/</g, '\\u003c');
 const at = (path: string) => (Astro.url.pathname.replace('.html', '') === path ? 'page' : undefined);
+// Analytics is off unless PUBLIC_GA_ID is set in site/.env; only then do the CSP and the banner allow it.
+const gaCsp = site.ga ? { script: ' https://www.googletagmanager.com', img: ' https://*.google-analytics.com https://www.googletagmanager.com', connect: "https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com" } : { script: '', img: '', connect: "'none'" };
 ---
 <!doctype html>
 <html lang="en" style={tint && `--ground:${tint};--ink:${inkOn(tint)};--soft:${inkOn(tint)}`}>
   <head>
     <meta charset="utf-8" />
     <!-- GitHub Pages cannot send security headers, so the policy lives here. -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; form-action 'none'; base-uri 'none'" />
+    <meta http-equiv="Content-Security-Policy" content={`default-src 'none'; script-src 'self'${gaCsp.script}; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:${gaCsp.img}; font-src 'self'; connect-src ${gaCsp.connect}; form-action 'none'; base-uri 'none'`} />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
@@ -86,8 +88,15 @@ const at = (path: string) => (Astro.url.pathname.replace('.html', '') === path ?
         <li><a href="/refunds">Refunds</a></li>
       </ul>
     </footer>
+    {site.ga && (
+      <div class="consent" data-consent hidden>
+        <p>This site counts visits with Google Analytics, only if you accept. <a href="/cookies">Details</a></p>
+        <div><button type="button" data-no>Refuse</button><button type="button" data-yes>Accept</button></div>
+      </div>
+    )}
     <script>
       import '../scripts/shots';
+      import '../scripts/consent';
     </script>
   </body>
 </html>

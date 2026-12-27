@@ -1,11 +1,23 @@
 ---
 import Legal from '../layouts/Legal.astro';
+import { site } from '../data/site';
 ---
-<Legal title="Cookies" description="This site sets no cookies and loads no trackers.">
-  <p>This site sets no cookies. It also stores nothing in your browser’s local storage, and has no analytics, advertising pixels, embedded videos or social widgets.</p>
-  <p>That is why you see no cookie banner: there is nothing to accept or refuse.</p>
+<Legal title="Cookies" description="Cookies and visit counts on byreda.art.">
+  {site.ga ? (
+    <p>This site sets no cookies of its own. It counts visits with Google Analytics, but only if you accept. If you refuse, nothing is loaded and no cookies are set.</p>
+  ) : (
+    <p>This site sets no cookies and has no analytics. Nothing is stored in your browser.</p>
+  )}
+  {site.ga && (
+    <>
+      <p>Your choice is kept in this browser's local storage, under one entry called <code>consent</code>, so the question does not come back on every page. Nothing else is stored.</p>
+      <p><button type="button" data-consent-reset>Change my choice</button></p>
+      <h2>What Google Analytics records</h2>
+      <p>Which pages you open, roughly which country you are in, your device and browser, and how you arrived (a search, a link or a social post). It sets its own cookies and sends this to Google. How Google uses this is in its <a href="https://policies.google.com/technologies/partner-sites">policy for sites that use its services</a>.</p>
+    </>
+  )}
   <h2>Files from other companies</h2>
-  <p>None. Fonts, images and scripts all come from this site. Links to Instagram, X and WhatsApp are ordinary links, so those companies learn about your visit only if you click one. Their own cookie policies apply from there.</p>
+  <p>{site.ga ? 'Google Analytics, only after you accept. Fonts, images and the rest of the scripts come from this site. ' : 'None. Fonts, images and scripts all come from this site. '}Links to Instagram, X and WhatsApp are ordinary links, so those companies learn about your visit only if you click one. Their own cookie policies apply from there.</p>
   <h2>If this changes</h2>
-  <p>Anything optional would stay off until you agree, with refusing as easy as accepting and a way to change your mind later. This page would be updated first.</p>
+  <p>Anything optional stays off until you agree, with refusing as easy as accepting and a way to change your mind later. This page is updated first.</p>
 </Legal>

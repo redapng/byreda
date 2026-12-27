@@ -5,6 +5,7 @@ export const site = {
   whatsapp: 'https://wa.me/212656452537',
   instagram: 'https://instagram.com/redapng',
   x: 'https://x.com/redapng',
+  ga: import.meta.env.PUBLIC_GA_ID ?? '', // from site/.env, e.g. G-ABC123XYZ; empty keeps analytics and the banner off
 };
 
 // Facts only Reda can supply. While a value is null, the legal pages show a marked placeholder.

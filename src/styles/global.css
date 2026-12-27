@@ -40,6 +40,13 @@ section[id], div[id] { scroll-margin-top: 32px; }
 .button, button { display: inline-block; padding: 0.8em 1.15em; border: 0; background: var(--ink); color: var(--ground); font: 700 1rem/1.2 var(--text); text-decoration: none; cursor: pointer; transition: transform 0.15s var(--out); }
 .button:active, button:active { transform: scale(0.96); }
 
+/* Consent banner: shown only when the analytics ID is set. Both buttons get the same size on purpose. */
+.consent { position: fixed; z-index: 40; top: 84px; right: 12px; width: min(420px, calc(100vw - 24px)); padding: 16px; background: var(--ink); color: var(--ground); display: grid; gap: 12px; font: 500 0.9375rem/1.4 var(--text); }
+.consent[hidden] { display: none; }
+.consent a { color: inherit; }
+.consent div { display: flex; gap: 10px; }
+.consent button { flex: 1; background: var(--ground); color: var(--ink); }
+
 /* Header */
 .mark { position: absolute; z-index: 5; top: 12px; left: calc(var(--edge) - 12px); padding: 12px; }
 .mark img { display: block; width: 52px; height: 52px; }
