@@ -33,7 +33,7 @@ const gaCsp = site.ga ? { script: ' https://www.googletagmanager.com', img: ' ht
   <head>
     <meta charset="utf-8" />
     <!-- GitHub Pages cannot send security headers, so the policy lives here. -->
-    <meta http-equiv="Content-Security-Policy" content={`default-src 'none'; script-src 'self'${gaCsp.script}; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:${gaCsp.img}; font-src 'self'; connect-src ${gaCsp.connect}; form-action 'none'; base-uri 'none'`} />
+    <meta http-equiv="Content-Security-Policy" content={`default-src 'none'; script-src 'self'${gaCsp.script}; style-src 'self'; style-src-attr 'unsafe-inline'; media-src 'self'; img-src 'self' data:${gaCsp.img}; font-src 'self'; connect-src ${gaCsp.connect}; form-action 'none'; base-uri 'none'`} />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
@@ -66,18 +66,18 @@ const gaCsp = site.ga ? { script: ' https://www.googletagmanager.com', img: ' ht
       <!-- Sits where YouTube puts the timestamp. The line under it fills as the page scrolls. -->
       <nav class="chip" aria-label="Main">
         <a href="/work/" aria-current={at('/work/')}>Work</a>
-        <a href="/#services">Services</a>
-        <a href="/#prices">Prices</a>
-        <a href="/#about">About</a>
-        <a href="/#contact">Contact</a>
+        <a href="/#do">What I do</a>
+        <a href="/about" aria-current={at('/about')}>About</a>
+        <a href="/contact" aria-current={at('/contact')}>Contact</a>
       </nav>
     </header>
     <main id="main"><slot /></main>
     <footer>
-      <p>byreda.art, the portfolio of Reda, thumbnail designer in Morocco</p>
+      <p>byreda.art is the site of {site.fullName}, also known as Reda Badredine and @redapng</p>
       <ul>
         <li><a href={site.instagram}>Instagram</a></li>
         <li><a href={site.x}>X</a></li>
+        <li><a href={site.youtube}>YouTube</a></li>
         <li><a href={site.whatsapp}>WhatsApp</a></li>
         <li><a href={`mailto:${site.email}`}>Email</a></li>
       </ul>

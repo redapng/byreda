@@ -15,8 +15,7 @@ const files = import.meta.glob<ImageMetadata>('../assets/work/*.webp', { eager: 
 
 /** To add a project: save `slug-1.webp` (then -2, -3 for versions) at 1920px wide in assets/work and add a line below, where it deserves to rank. */
 const entries: [slug: string, title: string, niche: Niche, tint: string, alt: string, note: string][] = [
-  // Best first, judged at full size and at 168px. This order drives the home page, the archive and "Next".
-  // The first five lead the home page, so keep them at 1920px.
+  // Best first, judged at full size and at 168px. This order drives the thumbnails page, the archive and "Next".
   ['gaslighting', 'Gaslighting', 'self-improvement', '#fcd000', 'A woman in black works two wooden puppets on strings in front of a red curtain, with the word Gaslighting behind her', 'One word and one metaphor. The puppets explain the title before anyone has read it.'],
   ['teapot', 'The Teapot', 'entertainment', '#724b30', 'A man in white glasses pours glowing tea from an ornate gold teapot into a crystal cup', 'The pour is the hook. Everything else falls into the dark so the gold reads first and the stare reads second.'],
   ['live-reaction', 'Live Reaction', 'gaming', '#0b6d07', 'A streamer in headphones screams as a wide-eyed creature stares through a glowing green porthole', 'Green light ties the creature to the streamer, so they share one room and one scare.'],
@@ -80,8 +79,6 @@ export const works = entries.map(([slug, title, niche, tint, alt, note]) => {
   return { slug, title, niche, tint, alt, note, versions, image: versions[0] };
 });
 export type Work = (typeof works)[number];
-
-export const picks = works.slice(0, 5);
 
 export const work = (slug: string): Work => {
   const found = works.find((w) => w.slug === slug);

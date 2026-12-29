@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import Pic from '../components/Pic.astro';
+import Contact from '../components/Contact.astro';
+import { site } from '../data/site';
+import { person } from '../data/person';
+import page from '../assets/brand/site.jpg';
+import phone from '../assets/brand/site-phone.jpg';
+---
+<Base
+  title="Simple personal websites and portfolios | Reda Ait Babaaziz"
+  description="Reda Ait Babaaziz designs and builds simple websites for creators and small brands. The first example is the one you are on, byreda.art."
+  image={page}
+  imageAlt="The home page of byreda.art"
+  schema={{ '@type': 'Service', name: 'Simple websites for creators and small brands', serviceType: 'Web design', url: `${site.url}/websites`, provider: person }}
+>
+  <div class="show">
+    <section class="hero">
+      <h1>A website that explains you</h1>
+      <div class="who">
+        <p>Who you are, what you do, how to reach you. This site is my first example: I designed it, built it with the help of AI tools, and put it online.</p>
+        <p class="go"><a class="button" href="#contact">Start a website</a> <a href="/">Look around this one</a></p>
+      </div>
+    </section>
+    <div class="screens">
+      <Pic src={page} alt="byreda.art on a computer" sizes="(min-width: 900px) 70vw, 100vw" />
+      <Pic src={phone} alt="byreda.art on a phone" sizes="(min-width: 900px) 20vw, 40vw" />
+    </div>
+  </div>
+  <section class="terms">
+    <h2>What you get</h2>
+    <ol>
+      <li><h3>A clear order</h3><p>First who you are, then what you do, then the proof.</p></li>
+      <li><h3>Your look</h3><p>Your colours, your pictures and type that fits them.</p></li>
+      <li><h3>Made for phones</h3><p>Most people will open it there, so it has to work there first.</p></li>
+    </ol>
+  </section>
+  <Contact title="Tell me about your site" label="What it’s for, sites you like, links" choice="Website" />
+</Base>

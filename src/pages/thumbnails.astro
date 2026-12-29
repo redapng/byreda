@@ -1,0 +1,124 @@
+---
+import Base from '../layouts/Base.astro';
+import Pic from '../components/Pic.astro';
+import Shot from '../components/Shot.astro';
+import Versions from '../components/Versions.astro';
+import Clip from '../components/Clip.astro';
+import Contact from '../components/Contact.astro';
+import { inkOn, work, works, niches, type Niche } from '../data/works';
+import { packages, site } from '../data/site';
+import { person } from '../data/person';
+
+const rows = [0, 1, 2].map((r) => works.filter((_, i) => i % 3 === r));
+// The middle row drifts the other way, so its next best pieces have to wait at the far end.
+rows[1].push(...rows[1].splice(5).reverse());
+const slots = Math.max(...packages.map((p) => p.shown.length));
+const study = work('who-he-really-is');
+
+const services: { niche: Niche; color: string; fan: string[]; text: string }[] = [
+  { niche: 'podcasts', color: '#ff3b2f', fan: ['saad-lamjarred', '500-days-left', 'the-matrix'], text: 'Two faces and one quote worth stopping for.' },
+  { niche: 'documentaries', color: '#7b3ff2', fan: ['ynw-melly', 'the-art-of-becoming', 'who-he-really-is'], text: 'The whole case in one frame, with a question in the middle.' },
+  { niche: 'self-improvement', color: '#ff9417', fan: ['nice-guys', 'strong-mind', 'gaslighting'], text: 'An inner struggle turned into something you can see.' },
+  { niche: 'finance', color: '#14c964', fan: ['mega-yacht', 'channel-growth', 'ten-million'], text: 'Numbers with a human reaction next to them.' },
+  { niche: 'technology', color: '#1f6bff', fan: ['gaming-box', 'ps5-memory', 'ai-is-taking-over'], text: 'The product, and why anyone should care.' },
+  { niche: 'gaming', color: '#ff5cad', fan: ['minecraft-hardcore', 'live-reaction', 'ghost-of-tsushima'], text: 'The creator placed inside the game’s own light.' },
+];
+const headline = ['Thumbnails', 'that', 'get', 'the', 'click.'];
+---
+<Base
+  title="YouTube thumbnail designer, from $20 | Reda Ait Babaaziz"
+  description="Reda Ait Babaaziz designs YouTube thumbnails for podcasts, documentaries, self-improvement, finance, technology and gaming, in English and Arabic. From $20."
+  schema={{
+    '@type': 'Service',
+    name: 'YouTube thumbnail design',
+    serviceType: 'YouTube thumbnail design',
+    url: `${site.url}/thumbnails`,
+    provider: person,
+    offers: packages.map((p) => ({ '@type': 'Offer', name: p.name, description: `${p.items.join('. ')}.`, price: p.price, priceCurrency: 'USD', url: `${site.url}/thumbnails#prices` })),
+  }}
+>
+  <!-- Black until you point at a thumbnail; then the whole block takes that thumbnail's colour. -->
+  <div class="show">
+    <section class="hero">
+      <h1 aria-label={headline.join(' ')}>{headline.map((w, i) => <span aria-hidden="true" style={`--i:${i}`}>{w} </span>)}</h1>
+      <div class="who">
+        <p>I’m Reda. I fit your whole story into one small picture.</p>
+        <p class="go"><a class="button" href="#contact">Start a project</a> <a href="#prices">See prices</a></p>
+      </div>
+    </section>
+    <section class="rows" aria-labelledby="work-title">
+      <h2 id="work-title" class="hush">Work</h2>
+      {rows.map((row) => (
+        <div class="row">
+          <ul>
+            {[false, true].map((clone) => row.map((w) => (
+              <li aria-hidden={clone ? 'true' : undefined}><Shot work={w} clone={clone} sizes="(min-width: 1000px) 400px, 260px" /></li>
+            )))}
+          </ul>
+        </div>
+      ))}
+      <button type="button" class="pause" aria-pressed="false" hidden>Pause motion</button>
+    </section>
+  </div>
+
+  <section id="services" class="services">
+    <h2>What I design for</h2>
+    <ul class="deck">
+      {services.map(({ niche, color, fan, text }) => (
+        <li style={`--c:${color};--on:${inkOn(color)}`}>
+          <a href={`/work/?niche=${niche}`}>
+            <span class="niche">{niches[niche]}</span>
+            <span class="fan">{fan.map((slug) => <Pic src={work(slug).image} alt="" sizes="(min-width: 1000px) 480px, 80vw" />)}</span>
+            <span class="text">{text}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p>I also make thumbnails for food, vlogs and challenges, with lettering in English and Arabic.</p>
+    <p class="go"><a class="button" href="/work/">See all {works.length} projects</a></p>
+  </section>
+
+  <section class="study">
+    <div class="intro">
+      <h2>One video, six answers</h2>
+      <p>The first idea is rarely the only one worth seeing. For this iShowSpeed documentary I designed six: is he a case to solve, a man with a mask, or a saint? Pick one and see how the story changes.</p>
+    </div>
+    <Versions work={study} sizes="(min-width: 1100px) 75vw, 100vw" />
+  </section>
+
+  <section id="prices" class="offer">
+    <h2>What it costs</h2>
+    <ul class="prices">
+      {packages.map((p) => (
+        <li class:list={{ recommended: p.recommended }}>
+          <h3>{p.name}{p.recommended && <span>Recommended</span>}</h3>
+          <p class="price">${p.price} <span>${(p.price / p.shown.length).toFixed(2).replace('.00', '')} per thumbnail</span></p>
+          <div class="slots" aria-hidden="true">
+            {Array.from({ length: slots }, (_, i) => <span>{p.shown[i] && <Pic src={work(p.shown[i]).image} alt="" sizes="100px" />}</span>)}
+          </div>
+          <ul>{p.items.map((i) => <li>{i}</li>)}</ul>
+          <p>{p.ideal}</p>
+          <a class="button" href="#contact" data-package={p.name}>Choose {p.name}</a>
+        </li>
+      ))}
+    </ul>
+    <p class="small">Prices are in US dollars. We agree on the final price before any work starts. See <a href="/terms">terms</a> and <a href="/refunds">refunds</a>.</p>
+  </section>
+
+  <section class="terms steps">
+    <h2>How it goes</h2>
+    <Clip file="sketch" name="How one thumbnail gets made, from the first message to the final picture" />
+    <ol>
+      <li><h3>Brief</h3><p>You send the title, the idea, references and any photos or footage.</p></li>
+      <li><h3>Concept</h3><p>I choose a direction based on the hook and the viewer you want.</p></li>
+      <li><h3>Design</h3><p>I build it: cutouts, light, grading, lettering. Then I check it at phone size.</p></li>
+      <li><h3>Delivery</h3><p>You get the final file, plus the revisions in your package. 24-hour delivery is available.</p></li>
+    </ol>
+      <p class="go"><a class="button" href="/videos">Watch more of my process</a></p>
+  </section>
+
+  <Contact title="Tell me about the video" label="The video: title, idea, links" choice={packages[0].name} />
+</Base>
+<script>
+  import '../scripts/rows';
+</script>

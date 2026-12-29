@@ -1,11 +1,15 @@
 ---
 import { packages, site } from '../data/site';
 import { budgets, projectTypes } from '../data/inquiry';
+
+interface Props { title: string; label?: string; choice?: string; page?: boolean }
+const { title, label = 'Your idea, and any links', choice, page } = Astro.props;
+const Heading = page ? 'h1' : 'h2';
 ---
 <section id="contact" class="contact">
   <div class="pitch">
-    <h2>Tell me about the video</h2>
-    <p>A title and a rough idea are enough to start. I’ll reply by email with the direction I would take.</p>
+    <Heading>{title}</Heading>
+    <p>A rough idea is enough to start. I’ll reply by email with the direction I would take.</p>
     <p>Rather talk directly? <a href={site.whatsapp}>WhatsApp</a>, <a href={site.instagram}>Instagram</a> or <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
   </div>
   <form data-to={site.email} novalidate>
@@ -13,10 +17,10 @@ import { budgets, projectTypes } from '../data/inquiry';
     <div class="field"><label for="name">Name</label><input id="name" name="name" autocomplete="name" maxlength="80" required aria-describedby="name-error" /><p class="error" id="name-error"></p></div>
     <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" spellcheck="false" required aria-describedby="email-error" /><p class="error" id="email-error"></p></div>
     <div class="field"><label for="type">What do you need?</label>
-      <select id="type" name="type" required aria-describedby="type-error"><option value="">Choose one</option>{packages.map((p) => <option value={p.name}>{p.name}, ${p.price}</option>)}{projectTypes.slice(packages.length).map((t) => <option>{t}</option>)}</select><p class="error" id="type-error"></p></div>
+      <select id="type" name="type" required aria-describedby="type-error"><option value="">Choose one</option>{packages.map((p) => <option value={p.name} selected={p.name === choice}>{p.name}, ${p.price}</option>)}{projectTypes.slice(packages.length).map((t) => <option selected={t === choice}>{t}</option>)}</select><p class="error" id="type-error"></p></div>
     <div class="field"><label for="budget">Budget (optional)</label>
       <select id="budget" name="budget" aria-describedby="budget-error"><option value="">Not sure yet</option>{budgets.map((b) => <option>{b}</option>)}</select><p class="error" id="budget-error"></p></div>
-    <div class="field wide"><label for="message">The video: title, idea, links</label><textarea id="message" name="message" rows="6" maxlength="1500" required aria-describedby="message-error"></textarea><p class="error" id="message-error"></p></div>
+    <div class="field wide"><label for="message">{label}</label><textarea id="message" name="message" rows="6" maxlength="1500" required aria-describedby="message-error"></textarea><p class="error" id="message-error"></p></div>
     <p class="wide small">This opens your email app with the message ready to send. The website itself keeps nothing. <a href="/privacy">How your data is handled</a></p>
     <div class="wide send"><button type="submit">Write the email</button><p role="status"></p></div>
   </form>

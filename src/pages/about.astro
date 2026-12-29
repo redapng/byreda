@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import Pic from '../components/Pic.astro';
+import Logo from '../components/Logo.astro';
+import { site } from '../data/site';
+import { person } from '../data/person';
+import reda from '../assets/brand/reda.jpg';
+
+// Plain questions and answers: people skim them, and search engines and AI assistants quote them.
+const answers = [
+  { q: 'Who is Reda Ait Babaaziz?', a: `Reda Ait Babaaziz is a digital creator who designs YouTube thumbnails, short videos, websites and brand looks. Reda has been creating since December 2024 and shows the work on byreda.art.` },
+  { q: 'Is Reda Badredine the same person?', a: 'Yes. Reda Badredine is the name many people know me by on social media. My real name is Reda Ait Babaaziz, and I post as @redapng.' },
+  { q: 'What kind of work do you take?', a: 'Mostly YouTube thumbnails. I also make short vertical videos, simple websites and brand looks, so ask me if your idea is digital.' },
+];
+---
+<Base
+  title="About Reda Ait Babaaziz (Reda Badredine) | byreda.art"
+  description="Reda Ait Babaaziz, also known as Reda Badredine and @redapng, is a digital creator who designs YouTube thumbnails, short videos, websites and brand looks."
+  image={reda}
+  imageAlt="Portrait of Reda Ait Babaaziz"
+  schema={{ '@graph': [
+    { '@type': 'ProfilePage', url: `${site.url}/about`, mainEntity: person },
+    { '@type': 'FAQPage', mainEntity: answers.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  ] }}
+>
+  <section class="me top">
+    <h1>I’m Reda, a creative designer from Morocco.</h1>
+    <Pic class="portrait" src={reda} alt="Reda Ait Babaaziz, in a black jacket, looking straight at the camera" sizes="(min-width: 900px) 40vw, 100vw" loading="eager" fetchpriority="high" />
+    <ul class="facts">
+      <li>Real name: {site.fullName}</li>
+      <li>Also known as Reda Badredine and @redapng</li>
+      <li>Based in Morocco 🇲🇦</li>
+      <li>Creating since December 2024</li>
+      <li>Design, technology &amp; AI</li>
+      <li>Always learning and experimenting</li>
+    </ul>
+    <div class="story">
+      <p>I’m passionate about visual storytelling, design, technology, and everything happening in the digital world.</p>
+      <p>What started as curiosity about design turned into something I genuinely enjoy doing. Since December 2024, I’ve been creating visuals, working with creators, exploring different creative directions, and constantly pushing myself to get better.</p>
+      <p>I love turning ideas into visuals that make people stop scrolling, feel something, and remember what they saw.</p>
+      <p>But design is only one part of what I do. I’m also fascinated by technology, AI, creative tools, and building things on the internet.</p>
+      <p>I’m always experimenting, learning something new, and looking for ways to turn ideas into reality.</p>
+      <p class="go"><a class="button" href="/work/">See my work</a> <a href="/identity">See my visual identity</a></p>
+    </div>
+    <p class="closing">
+      <span>Still figuring things out, still building, and definitely not done yet.</span>
+      <Logo />
+    </p>
+  </section>
+
+  <section class="faq">
+    <h2>Quick answers</h2>
+    <dl>
+      {answers.map(({ q, a }) => <div><dt>{q}</dt><dd>{a}</dd></div>)}
+    </dl>
+    <p class="go"><a class="button" href="/contact">Say hello</a> <a href="/#do">See what I do</a></p>
+  </section>
+</Base>

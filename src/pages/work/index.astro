@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Shot from '../../components/Shot.astro';
 import { works, niches } from '../../data/works';
 ---
-<Base title="All work, Reda" description={`${works.length} YouTube thumbnail projects by Reda: podcasts, documentaries, self-improvement, finance, technology, gaming and entertainment.`}>
+<Base title="All work by Reda Ait Babaaziz" description={`${works.length} YouTube thumbnail projects by Reda: podcasts, documentaries, self-improvement, finance, technology, gaming and entertainment.`}>
   <section class="archive">
     <h1>All work</h1>
     <form class="controls">
@@ -14,7 +14,7 @@ import { works, niches } from '../../data/works';
     <ul class="sheet">
       {works.map((w, i) => <li data-niche={w.niche}><Shot work={w} sizes="(min-width: 1000px) 33vw, (min-width: 600px) 50vw, 100vw" heading="h2" priority={i === 0} /></li>)}
     </ul>
-    <p class="go"><a class="button" href="/#contact">Start a project</a> <a href="/#prices">See prices</a></p>
+    <p class="go"><a class="button" href="/thumbnails#contact">Start a project</a> <a href="/thumbnails#prices">See prices</a></p>
   </section>
 </Base>
 <script>

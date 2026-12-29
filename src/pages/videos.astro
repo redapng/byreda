@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import Clip from '../components/Clip.astro';
+import Contact from '../components/Contact.astro';
+import { site } from '../data/site';
+import { person } from '../data/person';
+import cover from '../assets/video/bigger.jpg';
+
+const clips = [
+  { file: 'sketch', name: 'From a bad sketch to 1.5M views' },
+  { file: 'layers', name: 'One thumbnail, six layers' },
+  { file: 'ideas', name: 'Three bad ideas, one good one' },
+  { file: 'bigger', name: 'Make the burger bigger' },
+  { file: 'light', name: 'It’s all light' },
+  { file: 'move', name: 'Make a parked car move' },
+  { file: 'people', name: 'Six people, one picture' },
+  { file: 'words', name: 'Say less' },
+  { file: 'ai-or-me', name: 'AI or me?' },
+  { file: 'final', name: 'final.png is never final' },
+];
+---
+<Base
+  title="Short videos for Reels, Shorts and TikTok | Reda Ait Babaaziz"
+  description="Reda Ait Babaaziz makes short vertical videos with a clear first second, big captions and one idea per video. Watch ten of them."
+  image={cover}
+  imageAlt="Cover of a short video: the word Bigger above a huge burger and a shocked man"
+  schema={{ '@type': 'Service', name: 'Short vertical videos', serviceType: 'Short-form video', url: `${site.url}/videos`, provider: person }}
+>
+  <div class="show">
+    <section class="hero">
+      <h1>Short videos worth finishing</h1>
+      <div class="who">
+        <p>One idea per video, and it works without sound. These ten show how my thumbnails get made, step by step.</p>
+        <p class="go"><a class="button" href="#contact">Start a video</a> <a href={site.instagram}>Watch more on Instagram</a></p>
+      </div>
+    </section>
+    <ul class="clips" tabindex="0" aria-label="Ten short videos">
+      {clips.map((c) => <li><Clip {...c} /><h2>{c.name}</h2></li>)}
+    </ul>
+  </div>
+  <section class="terms">
+    <h2>What you get</h2>
+    <ol>
+      <li><h3>The idea</h3><p>We pick one thing worth saying and the line that opens it.</p></li>
+      <li><h3>The video</h3><p>Vertical, for Reels, Shorts and TikTok, with moving text, music and sound.</p></li>
+      <li><h3>The cover</h3><p>A cover that matches the rest of your profile.</p></li>
+    </ol>
+  </section>
+  <Contact title="Tell me about your video" label="What it’s about, where you’ll post it, links" choice="Short video" />
+</Base>

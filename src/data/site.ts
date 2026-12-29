@@ -1,16 +1,19 @@
 export const site = {
   name: 'Reda',
+  fullName: 'Reda Ait Babaaziz',
   url: 'https://byreda.art',
   email: 'redaa.badredine@gmail.com',
   whatsapp: 'https://wa.me/212656452537',
   instagram: 'https://instagram.com/redapng',
   x: 'https://x.com/redapng',
+  youtube: 'https://www.youtube.com/@Byredha',
+  github: 'https://github.com/redhapng',
   ga: import.meta.env?.PUBLIC_GA_ID ?? '', // from site/.env, e.g. G-ABC123XYZ; empty keeps analytics and the banner off (optional chain: tests run outside Astro)
 };
 
 // Facts only Reda can supply. While a value is null, the legal pages show a marked placeholder.
 export const legal: Record<'name' | 'address' | 'cndp' | 'retention' | 'payment' | 'refund' | 'rights' | 'law', string | null> = {
-  name: null, // full legal name or registered business name
+  name: 'Reda Ait Babaaziz', // full legal name or registered business name
   address: null, // postal address for legal notices
   cndp: null, // CNDP declaration or authorisation number
   retention: null, // e.g. "12 months after our last message"
@@ -20,7 +23,7 @@ export const legal: Record<'name' | 'address' | 'cndp' | 'retention' | 'payment'
   law: null, // governing law and courts
 };
 
-export const updated = '26 December 2026';
+export const updated = '29 December 2026';
 
 // `shown` lights up one slot per thumbnail in the package on the price cards.
 export const packages = [

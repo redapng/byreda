@@ -2,149 +2,61 @@
 import Base from '../layouts/Base.astro';
 import Pic from '../components/Pic.astro';
 import Shot from '../components/Shot.astro';
-import Versions from '../components/Versions.astro';
-import Contact from '../components/Contact.astro';
 import Logo from '../components/Logo.astro';
-import { inkOn, picks, work, works, niches, type Niche } from '../data/works';
-import { packages, site } from '../data/site';
+import { work, works } from '../data/works';
+import { site } from '../data/site';
+import { person } from '../data/person';
 import reda from '../assets/brand/reda.jpg';
+import short from '../assets/video/bigger.jpg';
+import page from '../assets/brand/site.jpg';
 
-const rows = [0, 1, 2].map((r) => works.filter((_, i) => i % 3 === r));
-// The middle row drifts the other way, so its next best pieces have to wait at the far end.
-rows[1].push(...rows[1].splice(5).reverse());
-const slots = Math.max(...packages.map((p) => p.shown.length));
-const study = work('who-he-really-is');
-
-const services: { niche: Niche; color: string; fan: string[]; text: string }[] = [
-  { niche: 'podcasts', color: '#ff3b2f', fan: ['saad-lamjarred', '500-days-left', 'the-matrix'], text: 'Two faces and one quote worth stopping for.' },
-  { niche: 'documentaries', color: '#7b3ff2', fan: ['ynw-melly', 'the-art-of-becoming', 'who-he-really-is'], text: 'The whole case in one frame, with a question in the middle.' },
-  { niche: 'self-improvement', color: '#ff9417', fan: ['nice-guys', 'strong-mind', 'gaslighting'], text: 'An inner struggle turned into something you can see.' },
-  { niche: 'finance', color: '#14c964', fan: ['mega-yacht', 'channel-growth', 'ten-million'], text: 'Numbers with a human reaction next to them.' },
-  { niche: 'technology', color: '#1f6bff', fan: ['gaming-box', 'ps5-memory', 'ai-is-taking-over'], text: 'The product, and why anyone should care.' },
-  { niche: 'gaming', color: '#ff5cad', fan: ['minecraft-hardcore', 'live-reaction', 'ghost-of-tsushima'], text: 'The creator placed inside the game’s own light.' },
+const headline = ['I’m', 'Reda', 'Ait Babaaziz.'];
+// Each line opens its own page, so one link answers one kind of client.
+const doors = [
+  { href: '/thumbnails', name: 'Thumbnails', text: 'YouTube thumbnails that get the click. From $20.', image: work('who-won-the-car').image },
+  { href: '/videos', name: 'Short videos', text: 'One clear idea, made for a phone.', image: short },
+  { href: '/websites', name: 'Websites', text: 'Simple pages that explain you in one minute.', image: page },
+  { href: '/identity', name: 'Brand look', text: 'Logo, colours and type that fit together.' },
 ];
-const headline = ['Thumbnails', 'that', 'get', 'the', 'click.'];
+const few = ['seafood-verdict', 'teapot', 'gaslighting', 'live-reaction', 'the-art-of-becoming', 'house-for-a-dollar'].map(work);
 ---
 <Base
-  title="Reda Art, YouTube thumbnail designer | byreda.art"
-  description="Reda designs YouTube thumbnails for podcasts, documentaries, self-improvement, finance, technology and gaming, in English and Arabic. Based in Morocco."
-  schema={{
-    '@graph': [
-      { '@type': 'WebSite', name: 'byreda.art', alternateName: ['Reda Art', 'By Reda'], url: `${site.url}/` },
-      { '@type': 'Person', name: site.name, alternateName: ['Reda Art', 'redapng'], jobTitle: 'YouTube thumbnail designer', url: `${site.url}/`, image: `${site.url}/logo.png`, email: site.email, sameAs: [site.instagram, site.x], homeLocation: { '@type': 'Country', name: 'Morocco' }, makesOffer: packages.map((p) => ({ '@type': 'Offer', name: p.name, description: `${p.items.join('. ')}.`, price: p.price, priceCurrency: 'USD', url: `${site.url}/#prices` })) },
-    ],
-  }}
+  title="Reda Ait Babaaziz (Reda Badredine), digital creator | byreda.art"
+  description="I’m Reda Ait Babaaziz, also known as Reda Badredine and @redapng. I make YouTube thumbnails, short videos, websites and brand looks. See my work."
+  schema={{ '@graph': [{ '@type': 'WebSite', '@id': `${site.url}/#site`, name: 'byreda.art', alternateName: [site.fullName, 'Reda Badredine', 'Reda Art', 'By Reda'], url: `${site.url}/`, publisher: { '@id': person['@id'] } }, person] }}
 >
-  <!-- Black until you point at a thumbnail; then the whole block takes that thumbnail's colour. -->
-  <div class="show">
-    <section class="hero">
+  <section class="hero hello">
+    <Pic class="portrait" src={reda} alt="Reda Ait Babaaziz, in a black jacket, looking straight at the camera" sizes="(min-width: 900px) 42vw, 100vw" loading="eager" fetchpriority="high" />
+    <div>
       <h1 aria-label={headline.join(' ')}>{headline.map((w, i) => <span aria-hidden="true" style={`--i:${i}`}>{w} </span>)}</h1>
-      <div class="who">
-        <p>I’m Reda, a thumbnail designer in Morocco. I fit your whole story into one small picture.</p>
-        <p class="go"><a class="button" href="#contact">Start a project</a> <a href="/work/">See all {works.length} projects</a></p>
-      </div>
-    </section>
-    <section class="rows" aria-labelledby="work-title">
-      <h2 id="work-title" class="hush">Work</h2>
-      {rows.map((row) => (
-        <div class="row">
-          <ul>
-            {[false, true].map((clone) => row.map((w) => (
-              <li aria-hidden={clone ? 'true' : undefined}><Shot work={w} clone={clone} sizes="(min-width: 1000px) 400px, 260px" /></li>
-            )))}
-          </ul>
-        </div>
-      ))}
-      <button type="button" class="pause" aria-pressed="false" hidden>Pause motion</button>
-    </section>
-  </div>
-
-  <section id="best" class="picks">
-    <div class="intro">
-      <h2>Best work</h2>
-      <p>Only have a minute? Look at these five. <a href="/work/">See all {works.length} projects</a></p>
+      <p>Online, people know me as Reda Badredine or @redapng. I turn ideas into things people stop and look at: thumbnails, short videos, websites and brands.</p>
+      <p class="go"><a class="button" href="#do">See what I do</a> <a href="/about">More about me</a></p>
     </div>
-    {picks.map((w, i) => <Shot work={w} sizes={`(min-width: 900px) ${i ? 32 : 64}vw, 100vw`} />)}
   </section>
 
-  <section id="services" class="services">
-    <h2>What I design for</h2>
-    <ul class="deck">
-      {services.map(({ niche, color, fan, text }) => (
-        <li style={`--c:${color};--on:${inkOn(color)}`}>
-          <a href={`/work/?niche=${niche}`}>
-            <span class="niche">{niches[niche]}</span>
-            <span class="fan">{fan.map((slug) => <Pic src={work(slug).image} alt="" sizes="(min-width: 1000px) 480px, 80vw" />)}</span>
-            <span class="text">{text}</span>
-          </a>
-        </li>
+  <section id="do" class="doors">
+    <h2>What I do</h2>
+    <ul>
+      {doors.map((d) => (
+        <li><a href={d.href}><span><strong>{d.name}</strong> {d.text}</span>{d.image ? <Pic src={d.image} alt="" sizes="(min-width: 900px) 260px, 32vw" /> : <span class="tile"><Logo full /></span>}</a></li>
       ))}
     </ul>
-    <p>I also make thumbnails for food, vlogs and challenges, with lettering in English and Arabic.</p>
   </section>
 
-  <section class="study">
-    <div class="intro">
-      <h2>One video, six answers</h2>
-      <p>The first idea is rarely the only one worth seeing. For this iShowSpeed documentary I designed six: is he a case to solve, a man with a mask, or a saint? Pick one and see how the story changes.</p>
-    </div>
-    <Versions work={study} sizes="(min-width: 1100px) 75vw, 100vw" />
+  <section class="few">
+    <h2>Some of my work</h2>
+    <ul>{few.map((w) => <li><Shot work={w} sizes="(min-width: 900px) 32vw, 48vw" /></li>)}</ul>
+    <p class="go"><a class="button" href="/work/">See all {works.length} projects</a></p>
   </section>
 
-  <section id="prices" class="offer">
-    <h2>What it costs</h2>
-    <ul class="prices">
-      {packages.map((p) => (
-        <li class:list={{ recommended: p.recommended }}>
-          <h3>{p.name}{p.recommended && <span>Recommended</span>}</h3>
-          <p class="price">${p.price} <span>${(p.price / p.shown.length).toFixed(2).replace('.00', '')} per thumbnail</span></p>
-          <div class="slots" aria-hidden="true">
-            {Array.from({ length: slots }, (_, i) => <span>{p.shown[i] && <Pic src={work(p.shown[i]).image} alt="" sizes="100px" />}</span>)}
-          </div>
-          <ul>{p.items.map((i) => <li>{i}</li>)}</ul>
-          <p>{p.ideal}</p>
-          <a class="button" href="#contact" data-package={p.name}>Choose {p.name}</a>
-        </li>
-      ))}
-    </ul>
-    <p class="small">Prices are in US dollars. We agree on the final price before any work starts. See <a href="/terms">terms</a> and <a href="/refunds">refunds</a>.</p>
+  <section id="contact" class="ask">
+    <h2>Got an idea?</h2>
+    <p>Send it, even if it’s rough. I’ll tell you what I would do with it.</p>
+    <p class="go"><a class="button" href="/contact">Send me a message</a> <a href={site.whatsapp}>WhatsApp</a> <a href={site.instagram}>Instagram</a></p>
   </section>
-
-  <section class="terms">
-    <h2>How it goes</h2>
-    <ol>
-      <li><h3>Brief</h3><p>You send the title, the idea, references and any photos or footage.</p></li>
-      <li><h3>Concept</h3><p>I choose a direction based on the hook and the viewer you want.</p></li>
-      <li><h3>Design</h3><p>I build it: cutouts, light, grading, lettering. Then I check it at phone size.</p></li>
-      <li><h3>Delivery</h3><p>You get the final file, plus the revisions in your package. 24-hour delivery is available.</p></li>
-    </ol>
-  </section>
-
-  <section id="about" class="me">
-    <h2>I’m Reda, a creative designer from Morocco.</h2>
-    <Pic class="portrait" src={reda} alt="Reda, in a black jacket, looking straight at the camera" sizes="(min-width: 900px) 40vw, 100vw" />
-    <ul class="facts">
-      <li>Based in Morocco 🇲🇦</li>
-      <li>Creating since December 2024</li>
-      <li>Design, technology &amp; AI</li>
-      <li>Always learning and experimenting</li>
-    </ul>
-    <div class="story">
-      <p>I’m passionate about visual storytelling, design, technology, and everything happening in the digital world.</p>
-      <p>What started as curiosity about design turned into something I genuinely enjoy doing. Since December 2024, I’ve been creating visuals, working with creators, exploring different creative directions, and constantly pushing myself to get better.</p>
-      <p>I love turning ideas into visuals that make people stop scrolling, feel something, and remember what they saw.</p>
-      <p>But design is only one part of what I do. I’m also fascinated by technology, AI, creative tools, and building things on the internet.</p>
-      <p>I’m always experimenting, learning something new, and looking for ways to turn ideas into reality.</p>
-      <p><a class="button" href="/identity">See my visual identity</a></p>
-    </div>
-    <p class="closing">
-      <span>Still figuring things out, still building, and definitely not done yet.</span>
-      <Logo />
-    </p>
-  </section>
-
-  <Contact />
 </Base>
 <script>
-  import '../scripts/rows';
+  // Links sent before the sections moved to their own pages.
+  const moved: Record<string, string> = { '#prices': '/thumbnails#prices', '#services': '/thumbnails#services', '#about': '/about', '#best': '/work/' };
+  if (moved[location.hash]) location.replace(moved[location.hash]);
 </script>
