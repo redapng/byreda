@@ -7,14 +7,17 @@ import { work, works } from '../data/works';
 import { site } from '../data/site';
 import { person } from '../data/person';
 import reda from '../assets/brand/reda.jpg';
-import sketch from '../assets/build/sketch.webp';
-import test from '../assets/build/test.webp';
-import field from '../assets/build/field.webp';
-import smile from '../assets/build/smile.webp';
-import friend from '../assets/build/friend.webp';
-import flag from '../assets/build/flag.webp';
-import number from '../assets/build/number.webp';
-import final from '../assets/build/final.webp';
+import Sketch from '../assets/build/sketch.svg';
+import Rings from '../assets/build/rings.svg';
+import labels from '../assets/build/labels.webp';
+import dark from '../assets/build/dark.webp';
+import busy from '../assets/build/busy.webp';
+import draft from '../assets/build/draft.webp';
+import blur from '../assets/build/blur.webp';
+import room from '../assets/build/room.webp';
+import man from '../assets/build/man.webp';
+import boy from '../assets/build/boy.webp';
+import food from '../assets/build/food.webp';
 
 const headline = ['I’m Reda,', 'visual', 'storyteller.'];
 // Each line opens its own page, so one link answers one kind of client.
@@ -22,14 +25,15 @@ const doors = [
   { href: '/thumbnails', name: 'Thumbnails', text: 'YouTube thumbnails that get the click. From $20.', image: work('who-won-the-car').image },
   { href: '/identity', name: 'Brand look', text: 'Logo, colours and type that fit together.' },
 ];
-// One line per step of scripts/build.ts: the drawing, the test, the five layers, then the finished picture.
-const steps = ['It starts as a bad drawing.', 'AI, to test the idea.', 'Then for real: the field.', 'A smile.', 'Another smile.', 'The flag.', 'The number.', 'Stack it.', 'Would you click?'];
+// One line per step of scripts/build.ts, which holds the timing.
+const steps = ['AI or me?', 'It starts as a bad drawing.', 'AI makes a quick draft.', 'Too dark. Too busy.', 'So I build it myself.', 'One sad face.', 'One angry face.', 'Then the food.', 'Stack it.', 'AI for the draft. Me for the rest.'];
+const wide = '(min-width: 900px) 800px, 94vw';
 const few = ['seafood-verdict', 'teapot', 'gaslighting', 'live-reaction', 'the-art-of-becoming', 'house-for-a-dollar'].map(work);
 const spare = works.filter((w) => !few.includes(w)).slice(0, 14);
 ---
 <Base
   title="Reda, visual storyteller | byreda.art"
-  description="I’m Reda (@redapng), a visual storyteller. I design YouTube thumbnails and brand looks. Scroll to watch a thumbnail get made, then see the work."
+  description="I’m Reda (@redapng), a visual storyteller. I design YouTube thumbnails and brand looks. Watch a thumbnail get made, then see the work."
   schema={{ '@graph': [{ '@type': 'WebSite', '@id': `${site.url}/#site`, name: 'byreda.art', alternateName: [site.fullName, 'Reda Badredine', 'Reda Art', 'By Reda'], url: `${site.url}/`, publisher: { '@id': person['@id'] } }, person] }}
 >
   <section class="hero hello">
@@ -50,19 +54,27 @@ const spare = works.filter((w) => !few.includes(w)).slice(0, 14);
     </ul>
   </section>
 
-  <!-- Scrolling builds one thumbnail, layer by layer. Without motion or scripts it shows the finished picture and the steps as a list. -->
+  <!-- Plays by itself. Without motion or scripts it shows the finished picture and the steps as a list. -->
   <section class="build">
     <div class="pin">
+      <span class="flood"></span>
       <h2>How I make them</h2>
-      <div class="stage">
-        <Pic class="paper" src={sketch} alt="" sizes="(min-width: 900px) 800px, 94vw" />
-        <Pic class="paper" src={test} alt="" sizes="(min-width: 900px) 800px, 94vw" />
-        {[field, smile, friend, flag, number].map((src, i) => <span class="layer" style={`--i:${i}`}><Pic src={src} alt="" sizes="(min-width: 900px) 800px, 94vw" /></span>)}
-        <a class="done" href="/work/planting-day"><Pic src={final} alt={work('planting-day').alt} sizes="(min-width: 900px) 800px, 94vw" /></a>
+      <div class="stand">
+        <div class="film">
+          <span class="draft"><Pic src={draft} alt="" sizes={wide} /><Pic src={blur} alt="" /></span>
+          {[room, man, boy, food].map((src) => <span class="layer"><Pic src={src} alt="" sizes={wide} /></span>)}
+          <span class="notes"><Rings /><Pic src={dark} alt="" sizes={wide} /><Pic src={busy} alt="" sizes={wide} /></span>
+          <span class="done"><Pic src={work('seafood-verdict').image} alt={work('seafood-verdict').alt} sizes={wide} /></span>
+          <span class="cut"></span>
+          <span class="paper"><Sketch /><Pic src={labels} alt="" sizes={wide} /></span>
+          <span class="tag" aria-hidden="true">AI</span><span class="tag" aria-hidden="true">Me</span>
+        </div>
         <span class="hand"><Logo /></span>
+        <button type="button" class="hold" aria-label="Pause the animation" aria-pressed="false" hidden></button>
       </div>
       <ol class="lines">{steps.map((s) => <li>{s}</li>)}</ol>
-      <p class="go"><a class="button" href="/videos">Watch ten more get made</a></p>
+      <span class="bar"><i></i></span>
+      <p><a href="/videos">Watch ten more get made</a></p>
     </div>
   </section>
 
