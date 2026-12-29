@@ -1,6 +1,6 @@
 import { packages } from './site.ts';
 
-export const projectTypes = [...packages.map((p) => p.name), 'Brand look', 'Something else'];
+export const projectTypes = [...packages.map((p) => p.name), 'Branding', 'Animation', 'Something else'];
 export const budgets = ['Under $50', '$50 to $150', '$150 to $300', 'More than $300'];
 
 export type Inquiry = { name: string; email: string; type: string; budget: string; message: string };

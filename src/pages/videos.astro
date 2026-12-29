@@ -1,33 +1,28 @@
 ---
-import { getImage } from 'astro:assets';
-import type { ImageMetadata } from 'astro';
 import Base from '../layouts/Base.astro';
-import Pic from '../components/Pic.astro';
+import Reels from '../components/Reels.astro';
 import { work } from '../data/works';
 import cover from '../assets/video/sketch.jpg';
 
-// These show how the thumbnails get made. Making videos is not a service Reda sells.
-// file: the reel in public/video, with its cover in assets/video. made: the project it shows.
+// These show how the thumbnails get made. The cartoons Reda animates are on /animation.
 const groups = [
   { name: 'From the idea to the post', reels: [
-    { file: 'sketch', name: 'From a bad sketch to 1.5M views', made: 'house-for-a-dollar' },
-    { file: 'ideas', name: 'Three bad ideas, one good one', made: 'who-won-the-car' },
-    { file: 'ai-or-me', name: 'AI or me?', made: 'seafood-verdict' },
-    { file: 'final', name: 'final.png is never final', made: 'eighteen-governorates' },
+    { file: 'sketch', name: 'From a bad sketch to 1.5M views', image: work('house-for-a-dollar').image },
+    { file: 'ideas', name: 'Three bad ideas, one good one', image: work('who-won-the-car').image },
+    { file: 'ai-or-me', name: 'AI or me?', image: work('seafood-verdict').image },
+    { file: 'final', name: 'final.png is never final', image: work('eighteen-governorates').image },
   ] },
   { name: 'What’s inside one', reels: [
-    { file: 'layers', name: 'One thumbnail, six layers', made: 'planting-day' },
-    { file: 'people', name: 'Six people, one picture', made: 'kitchen-chaos' },
-    { file: 'light', name: 'It’s all light', made: 'teapot' },
+    { file: 'layers', name: 'One thumbnail, six layers', image: work('planting-day').image },
+    { file: 'people', name: 'Six people, one picture', image: work('kitchen-chaos').image },
+    { file: 'light', name: 'It’s all light', image: work('teapot').image },
   ] },
   { name: 'Small tricks, more clicks', reels: [
-    { file: 'bigger', name: 'Make the burger bigger', made: 'too-spicy' },
-    { file: 'move', name: 'Make a parked car move', made: 'desert-lookout' },
-    { file: 'words', name: 'Say less', made: 'it-was-mouldy' },
+    { file: 'bigger', name: 'Make the burger bigger', image: work('too-spicy').image },
+    { file: 'move', name: 'Make a parked car move', image: work('desert-lookout').image },
+    { file: 'words', name: 'Say less', image: work('it-was-mouldy').image },
   ] },
 ];
-const covers = import.meta.glob<ImageMetadata>('../assets/video/*.jpg', { eager: true, import: 'default' });
-const posters = Object.fromEntries(await Promise.all(groups.flatMap((g) => g.reels).map(async ({ file }) => [file, (await getImage({ src: covers[`../assets/video/${file}.jpg`], width: 720, format: 'webp', quality: 80 })).src])));
 ---
 <Base
   title="How my YouTube thumbnails get made | Reda"
@@ -35,31 +30,13 @@ const posters = Object.fromEntries(await Promise.all(groups.flatMap((g) => g.ree
   image={cover}
   imageAlt="Half a rough drawing, half the finished thumbnail, under the words: This was a bad sketch"
 >
-  <section class="reels">
-    <div>
-      <h1>How my thumbnails get made</h1>
-      <p>Ten thumbnails, twenty seconds each. They play one after the other, or pick one.</p>
-    </div>
-    <div class="player">
-      <video class="clip" controls muted playsinline preload="none" width="540" height="960" poster={posters.sketch} src="/video/sketch.mp4" aria-label="From a bad sketch to 1.5M views"></video>
-      <p hidden><button type="button">Pause</button> <button type="button">Sound on</button></p>
-    </div>
-    <!-- Without scripts each line opens its video file. -->
-    <div class="playlist">
-      {groups.map((g) => (
-        <div>
-          <h2>{g.name}</h2>
-          <ul>{g.reels.map((r) => <li><a href={`/video/${r.file}.mp4`} data-poster={posters[r.file]}><Pic src={work(r.made).image} alt="" sizes="(min-width: 900px) 168px, 112px" /><span>{r.name}</span></a></li>)}</ul>
-        </div>
-      ))}
-    </div>
-  </section>
+  <Reels groups={groups}>
+    <h1>How my thumbnails get made</h1>
+    <p>Ten thumbnails, twenty seconds each. They play one after the other, or pick one.</p>
+  </Reels>
   <section class="ask">
     <h2>Yours could be next</h2>
     <p>Send me the title and a rough idea. I’ll do the bad drawing.</p>
     <p class="go"><a class="button" href="/thumbnails#contact">Start a thumbnail</a> <a href="/thumbnails#prices">See prices</a></p>
   </section>
 </Base>
-<script>
-  import '../scripts/reels';
-</script>

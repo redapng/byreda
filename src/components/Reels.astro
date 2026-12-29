@@ -1,0 +1,31 @@
+---
+// One player that runs a list of reels in a row (scripts/reels.ts). file: public/video/<file>.mp4, with its cover in assets/video.
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Pic from './Pic.astro';
+interface Props { groups: { name: string; reels: { file: string; name: string; image: ImageMetadata }[] }[] }
+const { groups } = Astro.props;
+const all = groups.flatMap((g) => g.reels);
+const covers = import.meta.glob<ImageMetadata>('../assets/video/*.jpg', { eager: true, import: 'default' });
+const posters = Object.fromEntries(await Promise.all(all.map(async ({ file }) => [file, (await getImage({ src: covers[`../assets/video/${file}.jpg`], width: 720, format: 'webp', quality: 80 })).src])));
+const [first] = all;
+---
+<section class="reels">
+  <div><slot /></div>
+  <div class="player">
+    <video class="clip" controls muted playsinline preload="none" width="540" height="960" poster={posters[first.file]} src={`/video/${first.file}.mp4`} aria-label={first.name}></video>
+    <p hidden><button type="button">Pause</button> <button type="button">Sound on</button></p>
+  </div>
+  <!-- Without scripts each line opens its video file. -->
+  <div class="playlist">
+    {groups.map((g) => (
+      <div>
+        <h2>{g.name}</h2>
+        <ul>{g.reels.map((r) => <li><a href={`/video/${r.file}.mp4`} data-poster={posters[r.file]}><Pic src={r.image} alt="" sizes="(min-width: 900px) 168px, 112px" /><span>{r.name}</span></a></li>)}</ul>
+      </div>
+    ))}
+  </div>
+</section>
+<script>
+  import '../scripts/reels';
+</script>

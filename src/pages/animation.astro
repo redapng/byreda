@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import Reels from '../components/Reels.astro';
+import oil from '../assets/animation/oil-well.webp';
+import beaver from '../assets/animation/beaver.webp';
+import building from '../assets/animation/building.webp';
+import whale from '../assets/animation/whale.webp';
+import chair from '../assets/animation/lawn-chair.webp';
+import cover from '../assets/video/beaver.jpg';
+
+// Only episodes that are already public on Caper Clips.
+const groups = [{ name: 'Five from Caper Clips', reels: [
+  { file: 'beaver', name: 'The beavers that came by parachute', image: beaver },
+  { file: 'oil-well', name: 'The fire they put out with a bomb', image: oil },
+  { file: 'building', name: 'The building that turned with everyone inside', image: building },
+  { file: 'whale', name: 'The whale they blew up', image: whale },
+  { file: 'lawn-chair', name: 'The man who flew a lawn chair', image: chair },
+] }];
+---
+<Base
+  title="Animated stories and cartoon videos | Reda"
+  description="Short cartoons by Reda (@redapng), made for the YouTube channel Caper Clips: strange true stories, told in about a minute."
+  image={cover}
+  imageAlt="A cartoon beaver in flying goggles hangs from a parachute, above the word: Again?"
+>
+  <Reels groups={groups}>
+    <h1>Strange stories, told as cartoons</h1>
+    <p>I made these for the channel Caper Clips. Turn the sound on, they talk.</p>
+  </Reels>
+  <section class="ask">
+    <h2>Got a story?</h2>
+    <p>Tell me what happens in it. I’ll tell you how I would animate it.</p>
+    <p class="go"><a class="button" href="/contact">Tell me the story</a> <a href="/#do">See what else I do</a></p>
+  </section>
+</Base>
