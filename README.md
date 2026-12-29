@@ -17,9 +17,11 @@ npm run build    # type check and production build into dist/
 | Add a thumbnail | Save it 1920px wide as `src/assets/work/<slug>-1.webp` (`-2`, `-3` for versions; JPG sources need converting), then add a line in `works.ts` |
 | Prices, contact links, **missing legal details** | `src/data/site.ts` |
 | Home page (who, what, some work) | `src/pages/index.astro`, styles in `src/styles/global.css` |
-| One page per service | `src/pages/thumbnails.astro`, `videos.astro`, `websites.astro`, `identity.astro` |
+| One page per service | `src/pages/thumbnails.astro`, `identity.astro` |
+| Home: thumbnail that builds itself on scroll | `src/scripts/build.ts`, pictures in `src/assets/build` |
+| Home: cursor that clicks through the work | `src/scripts/clicks.ts` |
 | About page, quick answers | `src/pages/about.astro` |
-| A short video | Small copy (540x960, under 3 MB) in `public/video/<name>.mp4`, cover in `src/assets/video/<name>.jpg`, then a line in `videos.astro` |
+| A process video (not a service) | Small copy (540x960, under 3 MB) in `public/video/<name>.mp4`, cover in `src/assets/video/<name>.jpg`, then a line in `videos.astro` |
 | Names and profiles for Google and AI | `src/data/person.ts` and `public/llms.txt` |
 | Contact form rules | `src/data/inquiry.ts` |
 | Content Security Policy | `src/layouts/Base.astro` |

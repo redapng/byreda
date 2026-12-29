@@ -7,29 +7,36 @@ import { work, works } from '../data/works';
 import { site } from '../data/site';
 import { person } from '../data/person';
 import reda from '../assets/brand/reda.jpg';
-import short from '../assets/video/bigger.jpg';
-import page from '../assets/brand/site.jpg';
+import sketch from '../assets/build/sketch.webp';
+import test from '../assets/build/test.webp';
+import field from '../assets/build/field.webp';
+import smile from '../assets/build/smile.webp';
+import friend from '../assets/build/friend.webp';
+import flag from '../assets/build/flag.webp';
+import number from '../assets/build/number.webp';
+import final from '../assets/build/final.webp';
 
-const headline = ['I’m', 'Reda', 'Ait Babaaziz.'];
+const headline = ['I’m Reda,', 'visual', 'storyteller.'];
 // Each line opens its own page, so one link answers one kind of client.
 const doors = [
   { href: '/thumbnails', name: 'Thumbnails', text: 'YouTube thumbnails that get the click. From $20.', image: work('who-won-the-car').image },
-  { href: '/videos', name: 'Short videos', text: 'One clear idea, made for a phone.', image: short },
-  { href: '/websites', name: 'Websites', text: 'Simple pages that explain you in one minute.', image: page },
   { href: '/identity', name: 'Brand look', text: 'Logo, colours and type that fit together.' },
 ];
+// One line per step of scripts/build.ts: the drawing, the test, the five layers, then the finished picture.
+const steps = ['It starts as a bad drawing.', 'AI, to test the idea.', 'Then for real: the field.', 'A smile.', 'Another smile.', 'The flag.', 'The number.', 'Stack it.', 'Would you click?'];
 const few = ['seafood-verdict', 'teapot', 'gaslighting', 'live-reaction', 'the-art-of-becoming', 'house-for-a-dollar'].map(work);
+const spare = works.filter((w) => !few.includes(w)).slice(0, 14);
 ---
 <Base
-  title="Reda Ait Babaaziz (Reda Badredine), digital creator | byreda.art"
-  description="I’m Reda Ait Babaaziz, also known as Reda Badredine and @redapng. I make YouTube thumbnails, short videos, websites and brand looks. See my work."
+  title="Reda, visual storyteller | byreda.art"
+  description="I’m Reda (@redapng), a visual storyteller. I design YouTube thumbnails and brand looks. Scroll to watch a thumbnail get made, then see the work."
   schema={{ '@graph': [{ '@type': 'WebSite', '@id': `${site.url}/#site`, name: 'byreda.art', alternateName: [site.fullName, 'Reda Badredine', 'Reda Art', 'By Reda'], url: `${site.url}/`, publisher: { '@id': person['@id'] } }, person] }}
 >
   <section class="hero hello">
-    <Pic class="portrait" src={reda} alt="Reda Ait Babaaziz, in a black jacket, looking straight at the camera" sizes="(min-width: 900px) 42vw, 100vw" loading="eager" fetchpriority="high" />
+    <Pic class="portrait" src={reda} alt="Reda, in a black jacket, looking straight at the camera" sizes="(min-width: 900px) 42vw, 100vw" loading="eager" fetchpriority="high" />
     <div>
       <h1 aria-label={headline.join(' ')}>{headline.map((w, i) => <span aria-hidden="true" style={`--i:${i}`}>{w} </span>)}</h1>
-      <p>Online, people know me as Reda Badredine or @redapng. I turn ideas into things people stop and look at: thumbnails, short videos, websites and brands.</p>
+      <p>I fit a whole story into one picture. Mostly YouTube thumbnails, and the brand look around them.</p>
       <p class="go"><a class="button" href="#do">See what I do</a> <a href="/about">More about me</a></p>
     </div>
   </section>
@@ -43,10 +50,30 @@ const few = ['seafood-verdict', 'teapot', 'gaslighting', 'live-reaction', 'the-a
     </ul>
   </section>
 
+  <!-- Scrolling builds one thumbnail, layer by layer. Without motion or scripts it shows the finished picture and the steps as a list. -->
+  <section class="build">
+    <div class="pin">
+      <h2>How I make them</h2>
+      <div class="stage">
+        <Pic class="paper" src={sketch} alt="" sizes="(min-width: 900px) 800px, 94vw" />
+        <Pic class="paper" src={test} alt="" sizes="(min-width: 900px) 800px, 94vw" />
+        {[field, smile, friend, flag, number].map((src, i) => <span class="layer" style={`--i:${i}`}><Pic src={src} alt="" sizes="(min-width: 900px) 800px, 94vw" /></span>)}
+        <a class="done" href="/work/planting-day"><Pic src={final} alt={work('planting-day').alt} sizes="(min-width: 900px) 800px, 94vw" /></a>
+        <span class="hand"><Logo /></span>
+      </div>
+      <ol class="lines">{steps.map((s) => <li>{s}</li>)}</ol>
+      <p class="go"><a class="button" href="/videos">Watch ten more get made</a></p>
+    </div>
+  </section>
+
   <section class="few">
     <h2>Some of my work</h2>
-    <ul>{few.map((w) => <li><Shot work={w} sizes="(min-width: 900px) 32vw, 48vw" /></li>)}</ul>
-    <p class="go"><a class="button" href="/work/">See all {works.length} projects</a></p>
+    <div class="board">
+      <ul>{few.map((w) => <li><Shot work={w} sizes="(min-width: 900px) 32vw, 48vw" /></li>)}</ul>
+      <span class="hand" hidden><Logo /></span>
+    </div>
+    <ul class="spare" hidden>{spare.map((w) => <li><Shot work={w} sizes="(min-width: 900px) 32vw, 48vw" /></li>)}</ul>
+    <p class="go"><a class="button" href="/work/">See all {works.length} projects</a> <button type="button" class="pause" aria-pressed="false" hidden>Pause motion</button></p>
   </section>
 
   <section id="contact" class="ask">
@@ -56,6 +83,9 @@ const few = ['seafood-verdict', 'teapot', 'gaslighting', 'live-reaction', 'the-a
   </section>
 </Base>
 <script>
+  import '../scripts/build';
+  import '../scripts/clicks';
+
   // Links sent before the sections moved to their own pages.
   const moved: Record<string, string> = { '#prices': '/thumbnails#prices', '#services': '/thumbnails#services', '#about': '/about', '#best': '/work/' };
   if (moved[location.hash]) location.replace(moved[location.hash]);

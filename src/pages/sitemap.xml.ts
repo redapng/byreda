@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { works } from '../data/works';
 
-const paths = ['/', '/about', '/thumbnails', '/videos', '/websites', '/identity', '/contact', '/work/', ...works.map((w) => `/work/${w.slug}`), '/privacy', '/cookies', '/terms', '/refunds'];
+const paths = ['/', '/about', '/thumbnails', '/videos', '/identity', '/contact', '/work/', ...works.map((w) => `/work/${w.slug}`), '/privacy', '/cookies', '/terms', '/refunds'];
 
 export const GET: APIRoute = ({ site }) =>
   new Response(

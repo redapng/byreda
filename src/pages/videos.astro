@@ -1,11 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import Clip from '../components/Clip.astro';
-import Contact from '../components/Contact.astro';
-import { site } from '../data/site';
-import { person } from '../data/person';
-import cover from '../assets/video/bigger.jpg';
+import cover from '../assets/video/sketch.jpg';
 
+// These show how the thumbnails get made. Making videos is not a service Reda sells.
 const clips = [
   { file: 'sketch', name: 'From a bad sketch to 1.5M views' },
   { file: 'layers', name: 'One thumbnail, six layers' },
@@ -20,31 +18,26 @@ const clips = [
 ];
 ---
 <Base
-  title="Short videos for Reels, Shorts and TikTok | Reda Ait Babaaziz"
-  description="Reda Ait Babaaziz makes short vertical videos with a clear first second, big captions and one idea per video. Watch ten of them."
+  title="How my YouTube thumbnails get made | Reda"
+  description="Ten short videos, one thumbnail each: the message, the bad drawing, the layers, the light and the final picture."
   image={cover}
-  imageAlt="Cover of a short video: the word Bigger above a huge burger and a shocked man"
-  schema={{ '@type': 'Service', name: 'Short vertical videos', serviceType: 'Short-form video', url: `${site.url}/videos`, provider: person }}
+  imageAlt="Half a rough drawing, half the finished thumbnail, under the words: This was a bad sketch"
 >
   <div class="show">
     <section class="hero">
-      <h1>Short videos worth finishing</h1>
+      <h1>How my thumbnails get made</h1>
       <div class="who">
-        <p>One idea per video, and it works without sound. These ten show how my thumbnails get made, step by step.</p>
-        <p class="go"><a class="button" href="#contact">Start a video</a> <a href={site.instagram}>Watch more on Instagram</a></p>
+        <p>Ten thumbnails, twenty seconds each: the message, the bad drawing, the layers and the final picture.</p>
+        <p class="go"><a class="button" href="/thumbnails#contact">Start a thumbnail</a> <a href="/work/">See the finished work</a></p>
       </div>
     </section>
-    <ul class="clips" tabindex="0" aria-label="Ten short videos">
+    <ul class="clips" tabindex="0" aria-label="Ten videos of thumbnails being made">
       {clips.map((c) => <li><Clip {...c} /><h2>{c.name}</h2></li>)}
     </ul>
   </div>
-  <section class="terms">
-    <h2>What you get</h2>
-    <ol>
-      <li><h3>The idea</h3><p>We pick one thing worth saying and the line that opens it.</p></li>
-      <li><h3>The video</h3><p>Vertical, for Reels, Shorts and TikTok, with moving text, music and sound.</p></li>
-      <li><h3>The cover</h3><p>A cover that matches the rest of your profile.</p></li>
-    </ol>
+  <section class="ask">
+    <h2>Yours could be next</h2>
+    <p>Send me the title and a rough idea. I’ll do the bad drawing.</p>
+    <p class="go"><a class="button" href="/thumbnails#contact">Start a thumbnail</a> <a href="/thumbnails#prices">See prices</a></p>
   </section>
-  <Contact title="Tell me about your video" label="What it’s about, where you’ll post it, links" choice="Short video" />
 </Base>
