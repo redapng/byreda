@@ -1,1 +1,0 @@
-var e={"#prices":`/thumbnails#prices`,"#services":`/thumbnails#services`,"#about":`/about`,"#best":`/work/`};e[location.hash]&&location.replace(e[location.hash]);
