@@ -1,0 +1,1 @@
+matchMedia(`(prefers-reduced-motion: reduce)`).matches||new IntersectionObserver(([{target:e,isIntersecting:t}])=>{let n=e;t?n.play().catch(()=>{}):n.pause()},{threshold:.9}).observe(document.querySelector(`.peek`));
