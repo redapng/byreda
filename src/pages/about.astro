@@ -1,35 +1,21 @@
 ---
-import { getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Pic from '../components/Pic.astro';
 import Logo from '../components/Logo.astro';
 import { site } from '../data/site';
 import { person } from '../data/person';
-import { work } from '../data/works';
 import reda from '../assets/brand/reda.jpg';
 import cut from '../assets/brand/reda-cut.png';
-import peek from '../assets/animation/peek.webp';
 
 // Plain questions and answers: people skim them, and search engines and AI assistants quote them.
 const answers = [
-  { q: 'Who is Reda Ait Babaaziz?', a: 'Reda Ait Babaaziz is a self-taught visual storyteller based in Agadir, Morocco, who makes YouTube thumbnails, branding, cartoons and videos. Reda has been creating since December 2024, posts as @redapng and shows the work on byreda.art.' },
+  { q: 'Who is Reda Ait Babaaziz?', a: 'Reda Ait Babaaziz is a self-taught visual storyteller based in Morocco, who makes YouTube thumbnails, branding, cartoons and videos. Reda has been creating since December 2024, posts as @redapng and shows the work on byreda.art.' },
   { q: 'Which languages can we talk in?', a: 'English, French, Arabic or Tamazight, which is my first language. I also speak a little Spanish.' },
   { q: 'Where did you learn design?', a: 'I taught myself: design, video, AI tools and marketing.' },
   { q: 'What kind of work do you take?', a: 'Mostly YouTube thumbnails. I also do branding, the logo, colours and type that go together, and short cartoons that tell a story.' },
 ];
 
-const still = await getImage({ src: peek, width: 1120, format: 'webp', quality: 80 });
-// Each card takes its colour from the work on it, like the project pages.
-const jobs = [
-  { name: 'Thumbnails', text: 'Freelance, for YouTube creators. Podcasts, documentaries, self-improvement, finance and entertainment. I run all of it myself: ideas, design and clients.', href: '/work/', work: work('teapot') },
-  { name: 'Cartoons', text: 'Strange true stories, animated for the channel Caper Clips.', href: '/animation' },
-  { name: 'My own channel', text: 'Long videos in Arabic, about AI, self-improvement and why I create.', href: `${site.youtube}/videos`, work: work('ai-is-taking-over') },
-];
-const skills = [
-  ['Thumbnails', 'Storytelling', 'Branding', 'Animation'],
-  ['Photoshop', 'AI tools', 'Video production', 'Visual strategy'],
-  ['Audience psychology', 'Content strategy', 'Market research', 'Client management'],
-];
+const skills = ['Thumbnails', 'Storytelling', 'Branding', 'Animation', 'Photoshop', 'AI tools', 'Video production', 'Visual strategy', 'Audience psychology', 'Content strategy', 'Market research', 'Client management'];
 // No years here: Reda does not want any hint of age on the site.
 const papers = [
   { name: 'Electronics and Systems', text: 'Faculty of Science. What I study now, after a baccalaureate in physical sciences.' },
@@ -59,13 +45,12 @@ const hellos = [
   ] }}
 >
   <section class="meet">
-    <div class="pin">
-      <p class="behind" aria-hidden="true">{site.fullName}</p>
-      <div class="sun" aria-hidden="true"><p class="behind">{site.fullName}</p></div>
-      <Pic class="cut" src={cut} alt="Reda Ait Babaaziz, in a black jacket, looking straight at the camera" sizes="(min-width: 700px) 68svh, 100vw" loading="eager" fetchpriority="high" />
+    <Pic class="cut" src={cut} alt="Reda Ait Babaaziz, in a black jacket, looking straight at the camera" sizes="(min-width: 900px) 40vw, 86vw" loading="eager" fetchpriority="high" />
+    <div>
       <h1>I’m Reda, a visual storyteller from Morocco.</h1>
       <ul class="stickers">
-        <li>Based in Agadir, Morocco 🇲🇦</li>
+        <li>{site.fullName}</li>
+        <li>Based in Morocco 🇲🇦</li>
         <li>Self-taught thumbnail designer &amp; CTR strategist</li>
         <li>Studying electronics and systems, Faculty of Science</li>
         <li>Creating since December 2024</li>
@@ -76,28 +61,16 @@ const hellos = [
   </section>
 
   <section class="said">
-    <blockquote><span>I love turning ideas into visuals that make people stop scrolling, feel something, and remember what they saw.</span></blockquote>
+    <blockquote>I love turning ideas into visuals that make people stop scrolling, feel something, and remember what they saw.</blockquote>
     <div class="story">
       <p>What started as curiosity about design turned into something I genuinely enjoy doing. Since December 2024, I’ve been creating visuals, working with creators, exploring different creative directions, and constantly pushing myself to get better.</p>
       <p>I study people as much as design: why they click, what catches their eye, and what makes them stay. And I’m fascinated by technology, AI, and building things on the internet. One day I want to run my own creative agency.</p>
     </div>
   </section>
 
-  <section class="stack">
-    <h2>What I make</h2>
-    <ul>
-      {jobs.map(({ name, text, href, work }) => (
-        <li><a href={href} style={work && `--ground: ${work.tint}; --ink: #fff`}>
-          <span><strong>{name}</strong> {text}</span>
-          {work ? <Pic src={work.image} alt="" sizes="(min-width: 900px) 52vw, 86vw" /> : <video class="peek" muted playsinline preload="none" width="560" height="316" poster={still.src} src="/video/peek.mp4" aria-hidden="true" tabindex="-1"></video>}
-        </a></li>
-      ))}
-    </ul>
-  </section>
-
   <section class="skills">
     <h2>What I’m good at</h2>
-    {skills.map((row) => <ul>{row.map((skill) => <li>{skill}</li>)}</ul>)}
+    <ul>{skills.map((skill) => <li>{skill}</li>)}</ul>
   </section>
 
   <section class="papers">
@@ -109,7 +82,7 @@ const hellos = [
   </section>
 
   <section class="said">
-    <blockquote><span>I didn’t wait for a degree to understand business. I built one, and studied the market while doing it.</span></blockquote>
+    <blockquote>I didn’t wait for a degree to understand business. I built one, and studied the market while doing it.</blockquote>
   </section>
 
   <section class="hellos">
@@ -135,6 +108,3 @@ const hellos = [
     <p class="go"><a class="button" href="/contact">Say hello</a> <a href="/work/">See my work</a></p>
   </section>
 </Base>
-<script>
-  import '../scripts/peek';
-</script>

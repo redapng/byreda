@@ -229,7 +229,7 @@ section[id], div[id] { scroll-margin-top: 32px; }
   /* Tied to the scroll, where the browser can do it by itself */
   @supports (animation-timeline: view()) {
     .hello .portrait { animation-name: arrive, sink; animation-duration: 1.1s, auto; animation-timing-function: var(--out), linear; animation-fill-mode: backwards, both; animation-timeline: auto, scroll(root); animation-range: normal, 0 100svh; }
-    :is(.doors, .few, .ask, .stack, .skills, .papers, .hellos, .faq) h2 { transform-origin: 0 100%; animation-name: rise; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: view(); animation-range: entry 0% cover 32%; }
+    :is(.doors, .few, .ask) h2 { transform-origin: 0 100%; animation-name: rise; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: view(); animation-range: entry 0% cover 32%; }
     /* Each service lights up yellow while it crosses the middle of the screen. */
     .doors li > * { background: linear-gradient(var(--flood), var(--flood)) no-repeat 0 0 / 0 100%; animation-name: lit; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: view(); animation-range: cover 22% cover 82%; }
     /* The work arrives as one pile and opens out like cards. */
@@ -343,84 +343,20 @@ section[id], div[id] { scroll-margin-top: 32px; }
 .services > p { max-width: 36em; }
 .services > .go { margin-top: 20px; }
 
-/* About: Reda stands still while the page moves around. This is the still version; the moving one follows. */
-.meet { background: #000; color: #fff; }
-.pin { position: relative; display: grid; justify-items: center; gap: 32px; padding: 72px var(--edge) clamp(56px, 7vw, 110px); overflow: clip; }
-.sun, .behind { display: none; }
-.cut { width: min(86vw, 60svh); }
-.pin h1 { max-width: 11em; margin-top: -1.5em; text-align: center; font-size: clamp(2.6rem, min(6vw, 10svh), 6.5rem); }
-.stickers { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
-.stickers li { --tilt: -3deg; max-width: 15em; padding: 0.6em 0.9em; border-radius: 0.6em; background: #fff; color: #000; font-weight: 700; font-size: clamp(1rem, 1.7vw, 1.6rem); line-height: 1.2; rotate: var(--tilt); }
-.stickers li:nth-child(even) { --tilt: 2.5deg; }
-.stickers li:last-child { padding: 0; background: #000; color: var(--flood); box-shadow: 0 0 0 2px var(--flood); }
-.stickers a { display: block; padding: 0.7em 1.1em; }
-@media (prefers-reduced-motion: no-preference) and (min-height: 540px) {
-  @supports (animation-timeline: view()) {
-    .meet { height: 300svh; view-timeline: --meet; }
-    .pin { --h: min(80svh, 108vw); position: sticky; top: 0; display: block; height: 100svh; padding: 0; }
-    .pin > *, .behind { position: absolute; }
-    .pin :is(.cut, .behind, .sun, h1, li) { animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --meet; }
-    .behind { display: block; left: 0; bottom: calc(var(--h) * 0.45); white-space: nowrap; color: var(--flood); font: 800 calc(var(--h) * 0.44)/1 var(--display); letter-spacing: -0.04em; animation-name: pass; animation-range: contain 0% contain 100%; }
-    .sun { display: block; inset: 0; background: var(--flood); animation-name: shine; animation-range: contain 8% contain 42%; }
-    .sun .behind { color: #000; }
-    .cut { left: calc(50% - var(--h) * 0.46); bottom: 0; width: calc(var(--h) * 0.92); height: var(--h); object-fit: contain; object-position: 50% 100%; }
-    .pin h1 { inset: auto var(--edge) 84px; max-width: none; margin: 0 auto; font-size: min(5vw, 8.5svh); animation-name: leave; animation-range: contain 0% contain 16%; }
-    .stickers { inset: 0; display: block; }
-    .stickers li { position: absolute; animation-name: stick; }
-    .stickers li:focus-within { animation-name: none; }
-    .stickers li:nth-child(1) { left: 6%; top: 17%; animation-range: contain 36% contain 44%; }
-    .stickers li:nth-child(2) { right: 5%; top: 14%; animation-range: contain 44% contain 52%; }
-    .stickers li:nth-child(3) { left: 3%; top: 47%; animation-range: contain 52% contain 60%; }
-    .stickers li:nth-child(4) { right: 6%; top: 45%; animation-range: contain 60% contain 68%; }
-    .stickers li:nth-child(5) { left: 7%; bottom: 13%; animation-range: contain 68% contain 76%; }
-    .stickers li:nth-child(6) { right: 9%; bottom: 17%; animation-range: contain 78% contain 86%; }
-    @media (max-width: 699px), (max-aspect-ratio: 1) {
-      .pin h1 { inset: 88px var(--edge) auto; max-width: 11em; font-size: min(10.5vw, 6.4svh); }
-      /* Two columns above the face, so it stays free on every phone. */
-      .stickers li { max-width: min(10.8em, 44vw); font-size: clamp(0.875rem, 4vw, 1rem); }
-      .stickers li:nth-child(1) { left: 4%; top: 9%; }
-      .stickers li:nth-child(2) { right: 4%; top: 14%; }
-      .stickers li:nth-child(3) { left: 4%; top: 23%; }
-      .stickers li:nth-child(4) { right: 4%; top: 31%; }
-      .stickers li:nth-child(5) { left: 4%; top: 39%; bottom: auto; }
-      .stickers li:nth-child(6) { right: 6%; bottom: 84px; max-width: none; }
-    }
-    @media (min-width: 700px) and (max-aspect-ratio: 1) {
-      .pin { --h: min(66svh, 84vw); }
-      .stickers li { font-size: 1.5rem; }
-    }
-  }
+/* About: the picture, the name and the facts. The page stays still on purpose. */
+.meet { display: grid; gap: 28px clamp(28px, 5vw, 80px); padding: 88px var(--edge) clamp(56px, 7vw, 110px); background: #000; color: #fff; }
+.cut { width: min(86vw, 56svh); justify-self: center; mask: linear-gradient(#000 72%, transparent); }
+.meet h1 { font-size: clamp(2.6rem, 6vw, 6.5rem); }
+.stickers { display: flex; flex-wrap: wrap; gap: 10px; margin-top: clamp(24px, 3vw, 44px); }
+.stickers li { padding: 0.6em 0.9em; border-radius: 0.6em; background: #fff; color: #000; font-weight: 700; font-size: 1rem; line-height: 1.25; }
+.stickers li:last-child { padding: 0; background: var(--flood); }
+.stickers a { display: block; padding: 0.6em 0.9em; }
+@media (min-width: 900px) {
+  .meet { grid-template-columns: 5fr 7fr; align-items: center; }
+  .cut { width: 100%; }
 }
-@keyframes pass { from { translate: 4vw; } to { translate: calc(96vw - 100%); } }
-@keyframes shine { from { clip-path: circle(0 at 50% 50%); } to { clip-path: circle(110% at 50% 50%); } }
-@keyframes leave { to { opacity: 0; translate: 0 -60px; } }
-@keyframes stick { from { scale: 0; rotate: 60deg; } 70% { scale: 1.15; } }
 
-/* About: three cards, each one slides over the last */
-.stack { padding: var(--gap) var(--edge) 0; }
-.stack ul { display: grid; gap: 20px; margin-top: clamp(20px, 3vw, 44px); }
-.stack a { --ground: #a9c3d6; display: grid; align-content: center; align-items: center; gap: 24px clamp(24px, 4vw, 72px); padding: clamp(20px, 4vw, 64px); border-radius: 28px; background: var(--ground); color: var(--ink); text-decoration: none; }
-.stack :is(img, video) { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; }
-.stack strong { display: block; margin-bottom: 0.3em; font: 800 clamp(2.4rem, 5.4vw, 5.6rem)/0.98 var(--display); letter-spacing: -0.03em; }
-.stack a:hover strong { text-decoration: underline; text-decoration-thickness: 0.07em; text-underline-offset: 0.12em; }
-@media (min-width: 900px) { .stack a { grid-template-columns: 4fr 6fr; } }
-@media (max-width: 899px) { .stack :is(img, video) { order: -1; } }
-@media (prefers-reduced-motion: no-preference) and (min-height: 540px) {
-  .stack :is(img, video) { rotate: 1.5deg; transition: rotate 0.5s var(--spring), scale 0.5s var(--spring); }
-  .stack a:hover :is(img, video) { rotate: -1.5deg; scale: 1.04; }
-  @supports (animation-timeline: view()) {
-    .stack ul { gap: 0; margin-top: 0; view-timeline: --stack; }
-    .stack li { position: sticky; top: 0; display: grid; align-items: center; height: 100svh; }
-    .stack a { height: min(80svh, 780px); transform-origin: 50% 0; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --stack; }
-    @media (max-width: 899px) { .stack a { height: min(80svh, 580px); } }
-    .stack li:not(:last-child) a { animation-name: tuck; }
-    .stack li:nth-child(1) a { animation-range: contain 0% contain 100%; }
-    .stack li:nth-child(2) a { animation-range: contain 50% contain 100%; }
-  }
-}
-@keyframes tuck { to { scale: 0.88; translate: 0 -5svh; } }
-
-/* About, the end: the logo's cursor slides in and clicks the last line */
+/* About, the end */
 .me { --ground: #000; --ink: #fff; background: var(--ground); color: var(--ink); padding: clamp(64px, 9vw, 140px) var(--edge); display: grid; gap: clamp(36px, 5vw, 80px); overflow: clip; }
 /* The photo is almost as dark as the section, so fading its edges lets the face come out of the black. */
 .portrait { mask: linear-gradient(transparent, #000 12% 72%, transparent 98%), linear-gradient(90deg, transparent, #000 14% 86%, transparent); mask-composite: intersect; }
@@ -432,18 +368,8 @@ section[id], div[id] { scroll-margin-top: 32px; }
 .logo { display: block; fill: currentcolor; }
 .letter { fill: var(--ink); }
 .rays { stroke: currentcolor; stroke-width: 5.6; }
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .closing { view-timeline: --closing; }
-    .closing svg { animation-name: reach; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --closing; animation-range: entry 0% cover 38%; }
-    .closing .rays { animation-name: click; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --closing; animation-range: cover 36% cover 42%; }
-  }
-}
-@keyframes reach { from { transform: translate(70%, 90%); } }
-@keyframes click { from { opacity: 0; } }
-
-/* Studies and certificates: papers put down on a desk, one after the other */
-.papers { padding: var(--gap) var(--edge) 0; overflow: clip; }
+/* Studies and certificates, like papers on a desk */
+.papers { padding: var(--gap) var(--edge) 0; }
 .papers > p { margin-top: 20px; max-width: 36em; }
 .papers ul { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(10px, 1.4vw, 22px); margin-top: clamp(28px, 4vw, 56px); }
 .papers li { --tilt: -1.4deg; display: grid; align-content: space-between; gap: 28px; padding: clamp(18px, 2vw, 32px); background: #fff; color: #000; outline: 1px solid; outline-offset: -8px; rotate: var(--tilt); }
@@ -454,56 +380,24 @@ section[id], div[id] { scroll-margin-top: 32px; }
 .papers li:first-child h3 { font-size: clamp(2.2rem, 4.6vw, 4.8rem); letter-spacing: -0.03em; }
 .papers li p { font-size: 1rem; line-height: 1.35; }
 @media (min-width: 900px) { .papers ul { grid-template-columns: repeat(4, 1fr); } }
-@media (prefers-reduced-motion: no-preference) {
-  .papers li { transition: rotate 0.5s var(--spring), scale 0.5s var(--spring); }
-  .papers li:hover { rotate: 0deg; scale: 1.05; z-index: 1; }
-  @supports (animation-timeline: view()) {
-    .papers li { animation-name: lay; animation-timing-function: ease-out; animation-fill-mode: backwards; animation-timeline: view(); animation-range: entry 0% cover 26%; }
-    .papers li:nth-child(even) { animation-range: entry 20% cover 32%; }
-    @media (min-width: 900px) {
-      .papers li:nth-child(4n + 1) { animation-range: entry 45% cover 38%; }
-      .papers li:nth-child(4n + 2) { animation-range: entry 60% cover 42%; }
-    }
-  }
-}
-@keyframes lay { from { translate: 0 110%; rotate: 16deg; } }
 
-/* A quote that lights up word by word: the light is one long strip, cut into lines like the text. */
+/* Quotes on the About page */
 .said { padding: clamp(80px, 14vw, 220px) var(--edge); background: #000; color: #fff; }
 .papers + .said { margin-top: var(--gap); }
 .said blockquote { margin: 0; max-width: 17em; font: 800 clamp(2rem, 6vw, 6rem)/1.08 var(--display); letter-spacing: -0.03em; }
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .said blockquote { view-timeline: --said; }
-    .said span { color: transparent; background: linear-gradient(#fff, #fff) no-repeat 0 0 / 100% 100% #555; -webkit-background-clip: text; background-clip: text; animation-name: say; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --said; animation-range: cover 18% cover 62%; }
-  }
-}
-@keyframes say { from { background-size: 0 100%; } }
-
-.stack + .skills { margin-top: clamp(20px, 4vw, 60px); }
-
-/* Skills: three lines that slide past each other while you scroll */
-.skills { padding: clamp(64px, 9vw, 140px) var(--edge); background: var(--flood); overflow: clip; }
-.skills ul { display: flex; flex-wrap: wrap; gap: 0.2em 0.45em; margin-top: 0.2em; font: 800 clamp(2.2rem, 7vw, 7rem)/1.1 var(--display); letter-spacing: -0.03em; }
-.skills h2 { margin-bottom: clamp(20px, 3vw, 44px); }
-.skills li { padding: 0.06em 0; }
-.skills ul:nth-of-type(odd) li:nth-child(even), .skills ul:nth-of-type(even) li:nth-child(odd) { padding-inline: 0.22em; background: #000; color: var(--flood); border-radius: 0.14em; }
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .skills { view-timeline: --skills; }
-    .skills ul { flex-wrap: nowrap; width: max-content; white-space: nowrap; animation-name: slide; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --skills; animation-range: cover 22% cover 80%; }
-    .skills ul:nth-of-type(even) { animation-direction: reverse; }
-  }
-}
-@keyframes slide { to { translate: calc(-100% + 100vw - 2 * var(--edge)); } }
+/* Skills */
+.skills { padding: clamp(64px, 9vw, 140px) var(--edge); background: var(--flood); }
+.skills ul { display: flex; flex-wrap: wrap; gap: 0.35em 0.6em; margin-top: clamp(20px, 3vw, 44px); font: 800 clamp(1.35rem, 3.6vw, 3.4rem)/1.1 var(--display); letter-spacing: -0.03em; }
+.skills li { padding: 0.12em 0; }
+.skills li:nth-child(even) { padding-inline: 0.3em; background: #000; color: var(--flood); border-radius: 0.18em; }
 
 /* Languages: the same hello, five times */
 .hellos { padding: var(--gap) var(--edge) 0; }
 .hellos > p { margin-top: 20px; }
 .hellos ul { display: grid; gap: 22px; margin-top: clamp(28px, 4vw, 56px); }
-.hellos li { position: relative; justify-self: start; display: grid; gap: 4px; padding: 16px 24px 18px; border-radius: 26px; background: #fff; transform-origin: 0 100%; }
+.hellos li { position: relative; justify-self: start; display: grid; gap: 4px; padding: 16px 24px 18px; border-radius: 26px; background: #fff; }
 .hellos li::after { content: ''; position: absolute; left: 24px; top: calc(100% - 1px); width: 24px; height: 16px; background: inherit; clip-path: polygon(0 0, 100% 0, 0 100%); }
-.hellos li:nth-child(even) { justify-self: end; transform-origin: 100% 100%; }
+.hellos li:nth-child(even) { justify-self: end; }
 .hellos li:nth-child(even)::after { left: auto; right: 24px; scale: -1 1; }
 .hellos li:first-child { background: var(--flood); }
 .hellos strong { font: 800 clamp(2.2rem, 4vw, 4rem)/1.2 var(--display); letter-spacing: -0.02em; }
@@ -512,13 +406,6 @@ section[id], div[id] { scroll-margin-top: 32px; }
 @media (min-width: 900px) {
   .hellos ul { grid-template-columns: repeat(5, auto); justify-content: space-between; padding-bottom: 40px; }
   .hellos li:nth-child(even) { translate: 0 40px; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .hellos li { transition: scale 0.5s var(--spring); }
-  .hellos li:hover { scale: 1.08; }
-  @supports (animation-timeline: view()) {
-    .hellos li { animation-name: pop; animation-timing-function: ease-out; animation-fill-mode: backwards; animation-timeline: view(); animation-range: entry 20% cover 28%; }
-  }
 }
 
 /* Quick answers on the About page */
