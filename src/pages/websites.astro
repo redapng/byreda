@@ -4,16 +4,18 @@ import Pic from '../components/Pic.astro';
 import { site } from '../data/site';
 import noss from '../assets/websites/noss-noss.jpg';
 import dfira from '../assets/websites/dfira.jpg';
+import triq from '../assets/websites/triq-slama.jpg';
 
 // Invented businesses, and the page says so. The live samples are plain files in public/demo.
 const samples = [
   { name: 'Noss Noss', kind: 'A café', text: 'Its name means half and half: half coffee, half milk. So the wall, the letters and the glass all change at the same line. Tap a drink and the glass fills with it.', image: noss, alt: 'Café website: a glass of coffee and milk stands on a line that splits the page into white and green', href: '/demo/noss-noss/' },
   { name: 'Dfira', kind: 'A hair salon', text: 'Its name means braid. One hangs down the whole page and gets plaited while you scroll. Try a hair colour on it, tick what you want, and the price adds up.', image: dfira, alt: 'Hair salon website: a long red-brown braid tied with a pink bow hangs next to the name Dfira', href: '/demo/dfira/' },
+  { name: 'Triq Slama', kind: 'A car rental', text: 'Its name is what people here say before a trip: safe road. So the page is the road. Scroll and the car drives from Agadir to Tafraout, past goats in a tree, while the kilometres count up. Then pick a car and how many days.', image: triq, alt: 'Car rental website: a red car drives past a road sign for Taroudant and the old city wall', href: '/demo/triq-slama/' },
 ];
 ---
 <Base
   title="Websites for cafés, salons and small businesses | Reda"
-  description="Reda designs and builds websites for small businesses, each around one idea of its own. Open two working samples: a café and a hair salon."
+  description="Reda designs and builds websites for small businesses, each around one idea of its own. Open three working samples: a café, a hair salon and a car rental."
   image={noss}
   imageAlt={samples[0].alt}
 >
@@ -33,7 +35,7 @@ const samples = [
         </div>
       </article>
     ))}
-    <p class="small">Both places are invented, to show how I work. Yours gets its own idea, with your photos, prices and menu. The designs, drawings and code are mine, so please don’t copy them.</p>
+    <p class="small">All three places are invented, to show how I work. Yours gets its own idea, with your photos, prices and menu. The designs, drawings and code are mine, so please don’t copy them.</p>
   </section>
 
   <section class="rules">
