@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<!--
+  © 2026 Reda, byreda.art. Tous droits réservés.
+  Design, illustrations et code : copie, revente ou réutilisation interdites sans accord écrit.
+-->
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Triq Slama, location de voitures à Agadir (site d’exemple)</title>
+<meta name="description" content="Site d’exemple pour une agence de location de voitures inventée à Agadir, réalisé par Reda.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#9ADCEB">
+<link rel="icon" href="/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Changa:wght@400..800&family=Overpass:wght@400..900&display=swap">
+<style>
+:root{--ink:#141B3C;--blue:#1443B4;--yellow:#FFD21E;--pad:clamp(20px,5vw,72px)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font:500 1.125rem/1.5 Overpass,Changa,system-ui,sans-serif;color:var(--ink);background:var(--blue);overflow-x:clip}
+h1,h2{font-weight:900;line-height:.95;letter-spacing:-.03em;text-wrap:balance}
+[lang=ar] :is(h1,h2){letter-spacing:0;line-height:1.2}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:4px solid var(--yellow);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:4px 30px 0;border:0;border-radius:10px;background:var(--yellow);color:var(--ink);font-weight:800;font-size:1.15rem;text-decoration:none}
+.btn:active{transform:translateY(2px)}
+
+/* The drive: scrolling moves the world, the car stays */
+.trip{height:620vh}
+.view{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;direction:ltr;background:var(--sky,#9ADCEB)}
+.view svg{position:absolute;top:0;left:0;height:100%;width:auto;max-width:none;will-change:transform}
+.view .sun{top:var(--sy,14%);left:68%;width:min(17svh,22vw);height:auto;aspect-ratio:1;border-radius:50%;background:var(--sunc,#FFF3B8);position:absolute}
+.view .car{top:auto;bottom:10.6%;height:16.5%;left:clamp(12px,14vw,240px)}
+.car .w{transform-box:fill-box;transform-origin:center}
+.top{position:absolute;z-index:3;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:14px var(--pad)}
+.langs{display:flex;gap:4px}
+.langs button{min-width:46px;min-height:46px;border:0;background:none;font-weight:800;border-radius:8px}
+.langs [aria-pressed=true]{background:var(--ink);color:#fff}
+.hello{position:absolute;z-index:1;left:0;top:clamp(74px,11svh,120px);padding-inline:var(--pad);width:100%;will-change:transform}
+.hello h1{font-size:min(19vw,21svh);line-height:.8;display:grid;gap:.05em;justify-items:start}
+.hello h1 [lang=ar]{font-family:Changa;font-weight:800;font-size:.42em;line-height:1.2;letter-spacing:0}
+.hello p{margin-top:16px;font-size:clamp(1.15rem,1.9vw,1.6rem);line-height:1.35;max-width:30ch;font-weight:600}
+[dir=rtl] .hello p{direction:rtl;text-align:left}
+.dash{position:absolute;z-index:3;inset:auto 0 0;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:0 var(--pad);height:9.4%;min-height:64px;background:var(--ink);color:#fff}
+.km{font-size:clamp(1.7rem,3vw,2.6rem);font-weight:900;font-variant-numeric:tabular-nums;line-height:1;padding-top:.15em;white-space:nowrap}
+.dash .btn{min-height:46px;padding-inline:20px;font-size:1.05rem}
+
+/* Booking: set like a motorway panel */
+.panel{color:#fff;padding:clamp(70px,9vw,130px) var(--pad)}
+.panel h2{font-size:clamp(2.7rem,7.4vw,6.6rem);margin-bottom:.5em}
+.cars{border:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,28px)}
+.cars legend{position:absolute;clip-path:inset(50%)}
+.cars label{position:relative;display:grid;gap:4px;padding:18px 20px 16px;border:4px solid #fff;border-radius:18px;cursor:pointer}
+.cars input{position:absolute;opacity:0}
+.cars label:has(:checked){background:#fff;color:var(--ink)}
+.cars label:has(:focus-visible){outline:4px solid var(--yellow);outline-offset:4px}
+.cars svg{width:100%;max-width:300px;height:auto;margin-bottom:8px;direction:ltr}
+.cars b{font-size:1.6rem;line-height:1.15;font-weight:900}
+.cars i{font-style:normal;font-weight:800;font-size:1.25rem}
+.deal{margin-top:clamp(28px,4vw,52px);display:grid;grid-template-columns:auto auto 1fr;gap:24px clamp(24px,5vw,72px);align-items:end}
+.deal>div>span,.deal label>span{display:block;font-weight:700;margin-bottom:8px}
+.step{display:flex;align-items:center;gap:10px}
+.step button{width:58px;height:58px;border:4px solid #fff;border-radius:12px;background:none;color:#fff;font-size:1.8rem;font-weight:800;line-height:1}
+.step button:disabled{opacity:.4;cursor:default}
+.step output{min-width:2.1ch;text-align:center;font-size:2.8rem;font-weight:900;line-height:1;padding-top:.15em}
+.deal select{height:58px;padding:4px 14px 0;border:0;border-radius:12px;background:#fff;color:var(--ink);font-weight:700;max-width:100%}
+.pay{text-align:end}
+.pay strong{display:block;font-size:clamp(3rem,6.5vw,5.6rem);font-weight:900;line-height:1;letter-spacing:-.03em;margin-bottom:12px;white-space:nowrap}
+.know{background:var(--yellow);padding:clamp(64px,8vw,110px) var(--pad);display:grid;grid-template-columns:1fr 1fr;gap:40px clamp(32px,7vw,110px)}
+.know h2{font-size:clamp(2.2rem,4.4vw,3.8rem);margin-bottom:.5em}
+.know ul{list-style:none;padding:0;font-size:1.25rem;font-weight:600}
+.know li{padding:12px 0 9px;border-top:3px solid var(--ink)}
+footer{background:var(--ink);color:#fff;padding:32px var(--pad);display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between}
+@media(max-width:760px){
+ .hello h1{font-size:25vw}
+ .cars{grid-template-columns:1fr}
+ .cars label{grid-template-columns:44% 1fr;column-gap:16px;align-content:center;padding:14px}
+ .cars svg{grid-row:1/4;margin:0;align-self:center}
+ .cars b{font-size:1.35rem;align-self:end}
+ .deal,.know{grid-template-columns:1fr}
+ .pay{text-align:start}
+ .deal .btn,.deal select{width:100%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<section class="trip" id="trip">
+ <div class="view" id="view">
+  <span class="sun"></span>
+  <svg id="far" viewBox="0 0 3200 900" aria-hidden="true"></svg>
+  <svg id="mid" viewBox="0 0 5200 900" aria-hidden="true"></svg>
+  <div class="hello"><h1 aria-label="Triq Slama"><span aria-hidden="true">Triq<br>Slama</span><span lang="ar" aria-hidden="true">طريق السلامة</span></h1><p data-t="hello"></p></div>
+  <svg id="near" viewBox="0 0 7600 900" role="img"></svg>
+  <svg class="car" id="car" viewBox="0 0 264 112" aria-hidden="true"></svg>
+  <div class="top"><span data-t="sample"></span><div class="langs"><button type="button" data-l="fr">FR</button><button type="button" data-l="en">EN</button><button type="button" data-l="ar" lang="ar" aria-label="العربية">ع</button></div></div>
+  <div class="dash"><span class="km" id="km"></span><a class="btn" href="#louer" data-t="book"></a></div>
+ </div>
+</section>
+<main>
+<section class="panel" id="louer">
+ <h2 data-t="where"></h2>
+ <fieldset class="cars"><legend data-t="pick"></legend><div id="cars" style="display:contents"></div></fieldset>
+ <div class="deal">
+  <div><span data-t="days"></span><div class="step"><button type="button" id="less">−</button><output id="n" aria-live="polite"></output><button type="button" id="more">+</button></div></div>
+  <label><span data-t="from"></span><select id="place"></select></label>
+  <div class="pay"><strong id="total" aria-live="polite"></strong><a class="btn" id="send" target="_blank" rel="noopener" data-t="send"></a></div>
+ </div>
+</section>
+<section class="know"><div><h2 data-t="incl"></h2><ul id="incl"></ul></div><div><h2 data-t="bring"></h2><ul id="bring"></ul></div></section>
+</main>
+<footer><p data-t="foot"></p><a href="https://byreda.art/websites">byreda.art</a></footer>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+// Reda's public WhatsApp number, so an owner can try the button for real
+const WA='212656452537';
+const T={
+ fr:{sample:'Site d’exemple',hello:'Une voiture à Agadir, et la route devant vous. Faites défiler pour partir.',book:'Louer',where:'Vous allez jusqu’où ?',pick:'Choisir une voiture',days:'Combien de jours',from:'On vous la remet',send:'Réserver sur WhatsApp',incl:'C’est compris',bring:'À apporter',foot:'Triq Slama est une agence inventée. Ce site est un exemple réalisé par Reda. © 2026, copie interdite.',
+  inclL:['Assurance','Kilomètres illimités','Un deuxième conducteur','Un numéro qui répond la nuit'],bringL:['Permis de conduire','Passeport ou carte d’identité','Rien d’autre : pas de caution'],places:['À l’aéroport','À votre hôtel','À l’agence, Cité Dakhla'],seats:n=>n+' places',day:'par jour',less:'Un jour de moins',more:'Un jour de plus',
+  msg:(c,n,p)=>`Bonjour, je voudrais louer « ${c} » pour ${n} jour${n>1?'s':''}. Remise : ${p.toLowerCase()}. (Essai depuis le site d’exemple)`},
+ en:{sample:'Sample site',hello:'A car in Agadir, and the road ahead of you. Scroll to drive off.',book:'Rent a car',where:'How far are you going?',pick:'Choose a car',days:'How many days',from:'We bring it to you',send:'Book on WhatsApp',incl:'What’s included',bring:'What to bring',foot:'Triq Slama is an invented agency. This site is a sample made by Reda. © 2026, do not copy.',
+  inclL:['Insurance','Unlimited kilometres','A second driver','A number that answers at night'],bringL:['Driving licence','Passport or ID card','Nothing else: no deposit'],places:['At the airport','At your hotel','At our office, Cité Dakhla'],seats:n=>n+' seats',day:'a day',less:'One day less',more:'One day more',
+  msg:(c,n,p)=>`Hello, I would like to rent the “${c}” for ${n} day${n>1?'s':''}. Pick-up: ${p.toLowerCase()}. (Test from the sample site)`},
+ ar:{sample:'موقع تجريبي',hello:'طوموبيل فأكادير، والطريق قدامك. هبّط الصفحة باش تزيد.',book:'كري دابا',where:'فين غادي توصل؟',pick:'ختار الطوموبيل',days:'شحال من نهار',from:'فين نعطيوها ليك',send:'احجز فواتساب',incl:'داخل فالثمن',bring:'شنو تجيب معاك',foot:'Triq Slama وكالة خيالية. هاد الموقع نموذج صاوبو رضا. © 2026، النسخ ممنوع.',
+  inclL:['التأمين','كيلومترات بلا حدود','شيفور ثاني','نمرة كتجاوب بالليل'],bringL:['البيرمي','الباسبور ولا لاكارط','والو من غير هادشي: بلا كوسيون'],places:['فالمطار','فالأوطيل ديالك','فالوكالة، حي الداخلة'],seats:n=>n+' بلايص',day:'لنهار',less:'نقص نهار',more:'زيد نهار',
+  msg:(c,n,p)=>`السلام، بغيت نكري «${c}»، المدة بالأيام: ${n}. التسليم: ${p}. (تجربة من الموقع النموذجي)`},
+};
+const CARS=[
+ {k:'city',c:'#E4332B',seats:5,dh:250,n:{fr:'La petite',en:'The small one',ar:'الصغيرة'}},
+ {k:'van',c:'#F4F6FA',seats:7,dh:450,n:{fr:'La familiale',en:'The family one',ar:'العائلية'}},
+ {k:'jeep',c:'#2F8F6B',seats:5,dh:600,n:{fr:'Le 4x4',en:'The 4x4',ar:'الكاط كاط'}},
+];
+let L='fr',car=0,days=3;
+
+/* Drawings */
+function draw(v){
+ const o='stroke="#141B3C" stroke-width="4" stroke-linejoin="round"',g='fill="#BFE6F2" '+o;
+ const wheel=(x,y,r)=>`<g class="w"><circle cx="${x}" cy="${y}" r="${r}" fill="#141B3C"/><circle cx="${x}" cy="${y}" r="${r*.52}" fill="#D9DEE8"/><path d="M${x-r*.5} ${y}H${x+r*.5}M${x} ${y-r*.5}V${y+r*.5}" stroke="#141B3C" stroke-width="3"/></g>`;
+ const lights=y=>`<rect x="8" y="${y}" width="10" height="13" rx="3" fill="#FF8A1E" ${o}/><path d="M240 ${y-1}h10q6 4 5 13h-13z" fill="#FFF3B8" ${o}/>`;
+ if(v.k==='city')return `<path d="M9 84 Q5 58 24 50 L48 44 Q70 12 104 11 L148 11 Q174 13 202 45 L238 53 Q256 58 255 84Z" fill="${v.c}" ${o}/><path d="M62 45 Q80 22 106 21 L118 21 V45Z" ${g}/><path d="M128 21 H146 Q166 23 186 45 H128Z" ${g}/><path d="M123 47V82M134 56h13" stroke="#141B3C" stroke-width="4" stroke-linecap="round"/>${lights(56)}${wheel(60,86,23)}${wheel(204,86,23)}`;
+ if(v.k==='van')return `<path d="M9 84 L10 34 Q13 7 42 6 L158 6 Q180 8 206 42 L240 51 Q256 56 255 84Z" fill="${v.c}" ${o}/><path d="M22 41 Q23 17 44 16 H72 V41Z" ${g}/><path d="M82 16H126V41H82Z" ${g}/><path d="M136 16H156Q170 19 189 41H136Z" ${g}/><path d="M77 45V82M131 45V82M88 53h13M142 53h13" stroke="#141B3C" stroke-width="4" stroke-linecap="round"/>${lights(54)}${wheel(58,86,23)}${wheel(204,86,23)}`;
+ return `<path d="M50 6H158M66 6V14M142 6V14" stroke="#141B3C" stroke-width="5" stroke-linecap="round"/><rect x="2" y="36" width="13" height="34" rx="5" fill="#141B3C"/><path d="M14 78 V24 Q14 13 26 13 H164 Q172 13 176 20 L190 44 H244 Q254 45 254 56 V78Z" fill="${v.c}" ${o}/><path d="M28 24H76V43H28Z" ${g}/><path d="M86 24H124V43H86Z" ${g}/><path d="M134 24H160L172 43H134Z" ${g}/><path d="M81 47V76M129 47V76M92 55h13M140 55h13" stroke="#141B3C" stroke-width="4" stroke-linecap="round"/>${lights(52)}${wheel(62,82,28)}${wheel(204,82,28)}`;
+}
+const rnd=i=>{const x=Math.sin(i*91.7)*4375.85;return x-Math.floor(x)};
+const palm=(x,y,h,k=0)=>`<g transform="translate(${x} ${y})"><path d="M-7 0 Q${8+k} ${-h/2} ${k*2-3} ${-h} L${k*2+5} ${-h} Q${18+k} ${-h/2} 9 0Z" fill="#7A4A2E"/>${[-168,-140,-108,-72,-40,-12,18,162].map(a=>`<path transform="translate(${k*2} ${-h}) rotate(${a})" d="M0 0 Q36 -24 86 4 Q40 -4 0 7Z" fill="${a%36?'#2E7D4F':'#23683F'}"/>`).join('')}</g>`;
+const goat=(x,y,f,c)=>`<g transform="translate(${x} ${y}) scale(${f} 1)"><path d="M-20 0 Q-22 -15 -8 -16 L12 -16 Q18 -30 24 -31 L37 -25 L35 -19 L26 -17 Q24 -4 16 0 V15 H12 V1 H-12 V15 H-16 V0Z" fill="${c}"/><path d="M24 -31 Q19 -43 11 -42 M-20 -10 l-7 -6" stroke="${c}" stroke-width="3.5" fill="none" stroke-linecap="round"/></g>`;
+const argan=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M-14 0 Q-6 -60 -56 -112 M4 0 Q0 -70 8 -140 M8 -6 Q18 -70 74 -106" stroke="#6B4327" stroke-width="17" fill="none" stroke-linecap="round"/>${[[-88,-150,62],[-20,-190,76],[62,-176,70],[112,-136,50],[-130,-118,40],[14,-138,62]].map(([a,b,r],i)=>`<ellipse cx="${a}" cy="${b}" rx="${r}" ry="${r*.62}" fill="${i%2?'#5E8B3A':'#6F9C43'}"/>`).join('')}${goat(-62,-196,1,'#F6F1E6')}${goat(40,-228,-1,'#2B2530')}${goat(108,-172,1,'#B5774A')}</g>`;
+const sign=(x,la,ar,km,time)=>`<g transform="translate(${x} 0)"><path d="M70 430V690M270 430V690" stroke="#8D95A8" stroke-width="13"/><rect x="-14" y="236" width="368" height="214" rx="20" fill="#fff" stroke="#141B3C" stroke-width="5"/><rect x="-3" y="247" width="346" height="192" rx="12" fill="#1443B4"/><g fill="#fff"><text x="170" y="307" text-anchor="middle" font-family="Overpass" font-weight="900" font-size="55" letter-spacing="-1">${la}</text><text x="170" y="364" text-anchor="middle" font-family="Changa" font-weight="700" font-size="46" direction="rtl">${ar}</text><text x="170" y="418" text-anchor="middle" font-family="Overpass" font-weight="700" font-size="33">${km} km, ${time}</text></g></g>`;
+const borne=(x,k)=>`<g transform="translate(${x} 706)"><path d="M-34 0V-62Q-34 -96 0 -96Q34 -96 34 -62V0Z" fill="#fff" stroke="#141B3C" stroke-width="4"/><path d="M-34 -56V-62Q-34 -96 0 -96Q34 -96 34 -62V-56Z" fill="#E4332B" stroke="#141B3C" stroke-width="4"/><text y="-19" text-anchor="middle" font-family="Overpass" font-weight="900" font-size="31" fill="#141B3C">${k}</text></g>`;
+
+function ridge(y,a,n,w,s){let d=`M0 900V${y}`;for(let i=1;i<=n;i++){const x=w*i/n,p=w*(i-.5)/n;d+=`Q${p} ${y-a*rnd(i+s)} ${x} ${y-a*.35*rnd(i*3+s)}`}return d+`V900Z`}
+$('#far').innerHTML=`<path d="${ridge(590,330,13,3200,4)}" fill="#6C7FC0" opacity=".45"/><path d="${ridge(620,190,17,3200,9)}" fill="#5A5FA8" opacity=".5"/>`;
+
+const wall=(x,w)=>{let d=`M${x} 660V470`;for(let i=0;i<w/40;i++)d+=`h20v-20h20v20`;return `<path d="${d}V660Z" fill="#C9683F"/>`+[...Array(Math.floor(w/240)+1)].map((_,i)=>`<path d="M${x+i*240-26} 660V424h14v-16h14v16h14v-16h14v16h14V660Z" fill="#B45632"/><circle cx="${x+i*240+9}" cy="520" r="5" fill="#7E3517"/>`).join('')};
+$('#mid').innerHTML=
+ // Agadir and Taghazout: ocean, white houses, surf boards
+ `<path d="M0 520H2050V680H0Z" fill="#1E8FB8"/>${[...Array(26)].map((_,i)=>`<path d="M${i*80+rnd(i)*40} ${i<7?618:545+rnd(i+7)*70}q16 -9 32 0t32 0" stroke="#D6F3F7" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/>`).join('')}
+ <path d="M0 900V640Q500 610 1000 636T2050 610L2500 560H5200V900Z" fill="#EBC98B"/>
+ ${[[1000,120,120],[1110,96,170],[1196,130,104],[1316,90,150],[1396,120,96]].map(([x,w,h],i)=>`<rect x="${x}" y="${640-h}" width="${w}" height="${h+20}" fill="${i%2?'#fff':'#F1F3FA'}"/><rect x="${x+16}" y="${640-h+22}" width="20" height="28" rx="10" fill="#1E6FC4"/><rect x="${x+w-38}" y="${640-h+22}" width="20" height="28" rx="10" fill="#1E6FC4"/>`).join('')}
+ ${[['#E4332B',-9],['#FFD21E',3],['#1E8F6B',12]].map(([c,r],i)=>`<g transform="translate(${1580+i*46} 650) rotate(${r})"><path d="M0 0Q-19 -70 0 -138Q19 -70 0 0Z" fill="${c}"/><path d="M0 -6V-130" stroke="#fff" stroke-width="4"/></g>`).join('')}
+ ${palm(860,652,200,6)}${palm(940,656,150,-8)}
+ <path d="${ridge(612,90,9,5200,21)}" fill="#C98F55" opacity=".0"/>`
+ // Taroudant: the long ochre wall with palms behind
+ +palm(2180,600,240,10)+palm(2380,600,290,-8)+palm(2640,600,230,8)+wall(2060,900)+`<path d="M2470 660V560Q2470 500 2520 500Q2570 500 2570 560V660Z" fill="#6B2C14"/>`+palm(2900,660,170,12)
+ // Tafraout: pink granite boulders and almond trees
+ +[[3560,150,210],[3720,210,290],[3930,170,220],[4090,240,330],[4330,180,240],[4500,220,280],[4720,170,200]].map(([x,w,h],i)=>`<path d="M${x-w*.62} 680Q${x-w*.8} ${680-h*.55} ${x-w*.3} ${680-h*.9}Q${x+w*.1} ${680-h*1.1} ${x+w*.45} ${680-h*.72}Q${x+w*.8} ${680-h*.3} ${x+w*.6} 680Z" fill="${['#E58A74','#D9735F','#EE9C82'][i%3]}"/><path d="M${x-w*.2} ${680-h*.82}Q${x+w*.05} ${680-h*.5} ${x-w*.08} ${680-h*.2}" stroke="#B9503F" stroke-width="6" fill="none" stroke-linecap="round" opacity=".6"/>`).join('')
+ +[3640,4010,4430].map((x,k)=>`<path d="M${x} 680Q${x+6} 640 ${x-4} 600M${x} 640L${x+34} 596" stroke="#5B3527" stroke-width="10" fill="none" stroke-linecap="round"/>${[...Array(22)].map((_,i)=>`<circle cx="${x+14+(rnd(i+k*30)-.5)*130}" cy="${582+(rnd(i+k*30+99)-.5)*84}" r="${11+rnd(i)*10}" fill="${i%3?'#FFE3EC':'#FFC4D6'}"/>`).join('')}`).join('')
+ +`<path d="M2050 660H5200V900H2050Z" fill="#D9A066"/>`;
+
+const STOPS=[[1500,'Taghazout','تاغازوت',22,'30 min'],[3150,'Taroudant','تارودانت',70,'1 h 10'],[5000,'Tafraout','تافراوت',156,'2 h 30']];
+$('#near').setAttribute('aria-label',STOPS.map(s=>`${s[1]}, ${s[3]} km, ${s[4]}`).join('. '));
+$('#near').innerHTML=`<path d="M0 684H7600V900H0Z" fill="#B98A55"/><path d="M0 704H7600V900H0Z" fill="#3B4058"/><path d="M0 712H7600" stroke="#fff" stroke-width="5"/><path d="M0 790H7600" stroke="#fff" stroke-width="9" stroke-dasharray="90 70"/>`
+ +argan(2470,692)+[640,1130,2080,2840,3640,4200,4720,5700,6300].map((x,i)=>`<path d="M${x} 692q-26 -30 -40 -26q16 6 22 26zM${x+4} 692q0 -44 10 -52q4 22 2 52zM${x+12} 692q22 -30 40 -28q-18 8 -24 28z" fill="#6E8B3D"/>`).join('')
+ +STOPS.map(s=>sign(...s)).join('')+borne(1010,0)+borne(2180,42)+borne(3880,104)+borne(4560,136);
+
+/* Driving */
+const SKY=[[0,'#9ADCEB'],[.32,'#BDE8EA'],[.6,'#FFDD9A'],[.82,'#FF9F6B'],[1,'#C2557F']];
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+function mix(p){let i=SKY.findIndex(s=>s[0]>=p);if(i<1)return SKY[0][1];const [a,A]=SKY[i-1],[b,B]=SKY[i],t=(p-a)/(b-a),x=hex(A),y=hex(B);return `rgb(${x.map((v,k)=>Math.round(v+(y[k]-v)*t))})`}
+// Kilometres follow the signs: the number shown is the one on the sign the car is passing
+const KM=[[0,0],...STOPS.map(s=>[s[0],s[3]])],END=STOPS.at(-1)[3];
+function kmAt(x){for(let i=1;i<KM.length;i++)if(x<=KM[i][0]){const [a,A]=KM[i-1],[b,B]=KM[i];return Math.round(A+(B-A)*(x-a)/(b-a))}return END}
+console.assert(kmAt(0)===0&&kmAt(1500)===22&&kmAt(3150)===70&&kmAt(9999)===END);
+const view=$('#view'),trip=$('#trip');
+function drive(){
+ const h=view.clientHeight,w=view.clientWidth,u=h/900,p=Math.min(1,Math.max(0,scrollY/(trip.offsetHeight-h)));
+ // Stop with the last sign in the middle of the screen
+ const end=5000+170-w/u/2,cam=p*end,mv=(id,f)=>$(id).style.transform=`translate3d(${-cam*f*u}px,0,0)`;
+ mv('#near',1);mv('#mid',.7);mv('#far',.22);$('.hello').style.transform=`translate3d(${-cam*u*.9}px,0,0)`;
+ view.style.setProperty('--sky',mix(p));view.style.setProperty('--sy',8+p*44+'%');view.style.setProperty('--sunc',p>.6?'#FFE08A':'#FFF3B8');
+ $$('#car .w').forEach(x=>x.style.transform=`rotate(${cam/24*57.3}deg)`);
+ $('#km').textContent=(p>=1?END:kmAt(cam+w/u/2-170))*(p>0)+' km';
+}
+let tick=0;const ask=()=>{if(!tick)tick=requestAnimationFrame(()=>{tick=0;drive()})};
+addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);
+
+/* Booking */
+function show(){
+ const t=T[L],c=CARS[car],r=document.documentElement;r.lang=L;r.dir=L==='ar'?'rtl':'ltr';
+ $$('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);
+ $$('.langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
+ const dh=L==='ar'?'درهم':'DH';
+ $('#cars').innerHTML=CARS.map((x,i)=>`<label><input type="radio" name="car" value="${i}"${i===car?' checked':''}><svg viewBox="0 0 264 112" aria-hidden="true">${draw(x)}</svg><b>${x.n[L]}</b><span>${t.seats(x.seats)}</span><i>${x.dh} ${dh} ${t.day}</i></label>`).join('');
+ const s=$('#place'),k=Math.max(0,s.selectedIndex);s.innerHTML=t.places.map(p=>`<option>${p}</option>`).join('');s.selectedIndex=k;
+ for(const id of ['incl','bring'])$('#'+id).innerHTML=t[id+'L'].map(x=>`<li>${x}</li>`).join('');
+ $('#less').setAttribute('aria-label',t.less);$('#more').setAttribute('aria-label',t.more);
+ sum();
+}
+function sum(){
+ const t=T[L],c=CARS[car];$('#n').textContent=days;$('#less').disabled=days<2;$('#more').disabled=days>29;
+ $('#total').textContent=(c.dh*days).toLocaleString('fr-FR')+(L==='ar'?' درهم':' DH');
+ $('#send').href=`https://wa.me/${WA}?text=${encodeURIComponent(t.msg(c.n[L],days,t.places[$('#place').selectedIndex]))}`;
+ $('#car').innerHTML=draw(c);drive();
+}
+$('#cars').addEventListener('change',e=>{car=+e.target.value;sum()});
+$('#less').onclick=()=>{days--;sum()};$('#more').onclick=()=>{days++;sum()};$('#place').onchange=sum;
+$('.langs').onclick=e=>{const b=e.target.closest('button');if(b){L=b.dataset.l;show()}};
+show();
+</script>
+<script>
+// A copy of this page on another address, or inside another site, only shows where the original is.
+if(top!==self||!/^(www\.)?byreda\.art$|^localhost$|^127\.0\.0\.1$/.test(location.hostname))document.documentElement.innerHTML='<body style="font:20px/1.5 system-ui;padding:12vw">Copie non autorisée. Le site original a été créé par Reda : <a target="_top" href="https://byreda.art/websites">byreda.art</a></body>';
+</script>
+</body>
+</html>
