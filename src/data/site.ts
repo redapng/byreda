@@ -8,7 +8,7 @@ export const site = {
   x: 'https://x.com/redapng',
   youtube: 'https://www.youtube.com/@Byredha',
   behance: 'https://www.behance.net/devreda',
-  github: 'https://github.com/redhapng',
+  github: 'https://github.com/redapng',
   ga: import.meta.env?.PUBLIC_GA_ID ?? '', // from site/.env, e.g. G-ABC123XYZ; empty keeps analytics and the banner off (optional chain: tests run outside Astro)
 };
 
