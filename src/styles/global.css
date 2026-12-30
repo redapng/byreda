@@ -616,6 +616,9 @@ textarea { resize: vertical; }
 footer { background: #000; color: #fff; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 40px; padding: 40px var(--edge) 108px; font-size: 1rem; }
 footer ul { display: flex; flex-wrap: wrap; gap: 4px 22px; }
 footer a { display: inline-block; padding: 4px 0; }
+.links a { display: inline-flex; align-items: center; gap: 0.5em; }
+.links svg { flex: none; width: 1.15em; height: 1.15em; fill: currentColor; }
+.me .links { display: flex; flex-wrap: wrap; gap: 14px 32px; margin-top: clamp(36px, 4vw, 64px); font-size: 1.2em; font-weight: 700; }
 footer a:focus-visible { outline-color: #fff; }
 
 @view-transition { navigation: auto; }

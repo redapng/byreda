@@ -15,6 +15,6 @@ export const person = {
   url: `${site.url}/`,
   image: `${site.url}/reda-ait-babaaziz.jpg`,
   email: site.email,
-  sameAs: [site.instagram, site.x, site.youtube, site.github],
+  sameAs: [site.instagram, site.x, site.youtube, site.behance, site.github],
   homeLocation: { '@type': 'Country', name: 'Morocco' },
 };

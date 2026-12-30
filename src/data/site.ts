@@ -4,9 +4,10 @@ export const site = {
   url: 'https://byreda.art',
   email: 'redaa.badredine@gmail.com',
   whatsapp: 'https://wa.me/212656452537',
-  instagram: 'https://instagram.com/redapng',
+  instagram: 'https://www.instagram.com/redapng/',
   x: 'https://x.com/redapng',
   youtube: 'https://www.youtube.com/@Byredha',
+  behance: 'https://www.behance.net/devreda',
   github: 'https://github.com/redhapng',
   ga: import.meta.env?.PUBLIC_GA_ID ?? '', // from site/.env, e.g. G-ABC123XYZ; empty keeps analytics and the banner off (optional chain: tests run outside Astro)
 };
