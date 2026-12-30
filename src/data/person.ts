@@ -8,9 +8,9 @@ export const person = {
   givenName: 'Reda',
   familyName: 'Ait Babaaziz',
   alternateName: ['Reda Badredine', 'Reda', 'redapng', 'Byreda', 'Reda Art'], // for search engines only: Reda does not want these on the pages
-  description: `${site.fullName}, also known as Reda Badredine and @redapng, is a visual storyteller who makes YouTube thumbnails, branding, cartoons and videos.`,
+  description: `${site.fullName}, also known as Reda Badredine and @redapng, is a visual storyteller who makes YouTube thumbnails, branding, websites, cartoons and videos.`,
   jobTitle: ['Visual storyteller', 'YouTube thumbnail designer'],
-  knowsAbout: ['YouTube thumbnail design', 'Visual storytelling', 'Branding', 'Animation', 'YouTube videos', 'Photography', 'Videography', 'AI creative tools'],
+  knowsAbout: ['YouTube thumbnail design', 'Visual storytelling', 'Branding', 'Website design', 'Animation', 'YouTube videos', 'Photography', 'Videography', 'AI creative tools'],
   knowsLanguage: ['en', 'fr', 'ar', 'zgh', 'es'],
   url: `${site.url}/`,
   image: `${site.url}/reda-ait-babaaziz.jpg`,

@@ -24,7 +24,7 @@ export const legal: Record<'name' | 'address' | 'cndp' | 'retention' | 'payment'
   law: null, // governing law and courts
 };
 
-export const updated = '29 December 2026';
+export const updated = '30 December 2026';
 
 // `shown` lights up one slot per thumbnail in the package on the price cards.
 export const packages = [

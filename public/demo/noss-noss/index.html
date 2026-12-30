@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<!--
+  © 2026 Reda, byreda.art. Tous droits réservés.
+  Design, illustrations et code : copie, revente ou réutilisation interdites sans accord écrit.
+-->
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Noss Noss, café à Agadir (site d'exemple)</title>
+<meta name="description" content="Site d'exemple pour un café inventé à Agadir, réalisé par Reda.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#EAF1EF">
+<link rel="icon" href="/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rakkas&family=Readex+Pro:wght@300..700&display=swap">
+<style>
+:root{--wall:#EAF1EF;--paint:#0A5A49;--deep:#07382E;--milk:#FFF7E8;--sun:#FFC02E;--pad:clamp(20px,5vw,72px);--sign:Rakkas,serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 1.0625rem/1.6 "Readex Pro",system-ui,sans-serif;color:var(--deep);background:var(--wall)}
+h1,h2{font:400 clamp(2.9rem,7.5vw,6.2rem)/.95 var(--sign);text-wrap:balance}
+[lang=ar] h2{line-height:1.2}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:4px}
+.light :focus-visible,.sun :focus-visible{outline-color:var(--deep)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border:0;border-radius:6px;background:var(--sun);color:var(--deep);font-weight:600;text-decoration:none;transition:transform .15s}
+.btn:active{transform:translateY(2px)}
+
+/* The wall: painted line, letters and coffee all change at the same height */
+.hero{position:relative;height:100svh;min-height:600px;max-height:1100px;overflow:hidden;background:linear-gradient(var(--wall) 50%,var(--sun) 50% calc(50% + 12px),var(--paint) calc(50% + 12px))}
+.top{position:absolute;inset:0 0 auto;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px var(--pad)}
+.top nav{display:flex;gap:28px}
+.top a{text-decoration:none;padding:10px 0}
+.top a:hover{text-decoration:underline;text-underline-offset:6px}
+.lang{border:2px solid var(--deep);background:none;border-radius:6px;min-height:44px;padding:0 16px;font-weight:600}
+.sign{position:absolute;top:50%;left:0;right:0;transform:translateY(-50%);display:flex;justify-content:center;align-items:center;gap:.5vw;font:400 min(21.5vw,46svh)/1 var(--sign)}
+.sign span{height:1.5em;line-height:1.5em;color:var(--paint);background:linear-gradient(var(--paint) 50%,var(--milk) 50%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.sign .glass{height:min(1.95em,64svh);flex:none}
+.say{position:absolute;top:clamp(84px,12svh,130px);inset-inline-start:var(--pad);max-width:26ch;text-wrap:balance;font-size:clamp(1.15rem,1.7vw,1.5rem);line-height:1.4;font-weight:500}
+.do{position:absolute;bottom:clamp(24px,5svh,52px);inset-inline:var(--pad);display:flex;justify-content:space-between;align-items:end;gap:20px;color:var(--milk)}
+.do p{max-width:30ch}
+.do b{display:block;font-weight:600}
+
+.glass{display:block;overflow:visible}
+.glass .l{transform-box:view-box;transform-origin:0 0;transition:transform .7s cubic-bezier(.3,.9,.3,1),fill .5s}
+
+/* Drinks */
+.drinks{background:var(--paint);color:var(--milk);padding:clamp(72px,11vw,150px) var(--pad);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);column-gap:clamp(20px,7vw,120px)}
+.drinks h2{grid-column:1/-1;margin-bottom:.55em}
+.drinks ul{list-style:none;padding:0}
+.drinks li button{width:100%;display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:0 20px;text-align:start;background:none;border:0;padding:12px 0}
+.drinks strong{font:400 clamp(1.9rem,4.3vw,3.6rem)/1.1 var(--sign)}
+.drinks .p{font-size:clamp(1.05rem,1.6vw,1.4rem);font-weight:500;white-space:nowrap}
+.drinks small{grid-column:1/-1;font-size:1rem;color:#CFE3DB}
+.drinks [aria-pressed=true] :is(strong,.p){color:var(--sun)}
+.pour{position:sticky;top:12svh;align-self:start;height:76svh;max-height:680px;display:flex;justify-content:center}
+.pour svg{height:100%;max-width:100%}
+
+/* Breakfast */
+.sun{background:var(--sun);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:center;gap:clamp(24px,5vw,80px);padding-block:clamp(72px,9vw,130px);padding-inline-start:var(--pad);overflow:hidden}
+.sun p{max-width:42ch;margin-top:1.2em}
+.sun dl{margin:2em 0 0;max-width:460px}
+.sun dl div{display:flex;justify-content:space-between;gap:20px;padding:11px 0;border-bottom:2px solid var(--deep);cursor:default}
+.sun dt{font-weight:500}
+.p,.sun dd{unicode-bidi:isolate;direction:ltr}
+.sun dd{margin:0;white-space:nowrap}
+.sun .all{border:0;font-size:1.3rem;padding-top:18px}
+.sun .all *{font-weight:700}
+.table{width:104%;margin-block:-2%}
+[dir=rtl] .table{transform:scaleX(-1);margin-inline-start:0}
+.table g[data-i]{transform-box:fill-box;transform-origin:center;transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+.table .on{transform:scale(1.1)}
+
+/* Table and place */
+.book{padding:clamp(72px,10vw,140px) var(--pad);display:grid;grid-template-columns:1fr 1fr;gap:clamp(48px,8vw,130px)}
+.book h2{font-size:clamp(2.6rem,5.4vw,4.6rem);margin-bottom:.5em}
+form{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+label{display:grid;gap:6px;font-weight:500}
+input,select{width:100%;height:54px;padding:0 14px;border:2px solid var(--deep);border-radius:6px;background:#fff}
+.wide{grid-column:1/-1}
+.bubble{grid-column:1/-1;background:#D7F7C8;border-radius:14px;border-end-end-radius:2px;padding:14px 18px;line-height:1.5}
+.facts p+p{margin-top:1em}
+.facts .big{font-size:1.35rem;font-weight:600;line-height:1.4}
+iframe{width:100%;height:320px;border:0;border-radius:6px;margin:28px 0 12px;background:#d5dfdc}
+footer{background:var(--deep);color:var(--milk);padding:36px var(--pad);display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 40px}
+footer p{max-width:60ch}
+
+@media(max-width:760px){
+ .top nav{display:none}
+ .sign{font-size:21vw;gap:0}
+ .sign .glass{height:2.7em;margin-inline:-.2em;position:relative;z-index:1}
+ .do{flex-direction:column;align-items:stretch}
+ .drinks{grid-template-columns:minmax(0,1fr) 34vw;column-gap:18px}
+ .drinks li button{grid-template-columns:1fr;padding:15px 0}
+ .pour{height:auto;top:26svh}
+ .pour svg{width:100%;height:auto}
+ .sun{grid-template-columns:1fr;padding-inline:var(--pad)}
+ .table{width:125%;margin:8px -12% -12%}
+ .book{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero light">
+ <div class="top">
+  <nav><a href="#carte" data-ar="المشروبات">Les verres</a><a href="#ftour" data-ar="الفطور">Le ftour</a><a href="#table" data-ar="العنوان والحجز">Adresse et table</a></nav>
+  <span data-ar="موقع تجريبي">Site d’exemple</span>
+  <button class="lang" type="button" lang="ar">العربية</button>
+ </div>
+ <p class="say" data-ar="نص قهوة، نص حليب. والباقي كيجي مع الوقت.">Moitié café, moitié lait. Le reste, c’est du temps devant soi.</p>
+ <h1 class="sign" dir="ltr" aria-label="Noss Noss"><span aria-hidden="true">Noss</span><svg class="glass" id="g1" viewBox="0 0 220 330" aria-hidden="true"></svg><span lang="ar" aria-hidden="true">نص</span></h1>
+ <div class="do"><p><b id="open"></b><span data-ar="حي الداخلة، أكادير">Cité Dakhla, Agadir</span></p><a class="btn" href="#table" data-ar="احجز طاولة">Garder une table</a></div>
+</header>
+
+<main>
+<section class="drinks" id="carte">
+ <h2 data-ar="شنو نكبّو ليك؟">On vous sert quoi ?</h2>
+ <ul id="list"></ul>
+ <div class="pour"><svg class="glass" id="g2" viewBox="0 0 220 330" role="img"></svg></div>
+</section>
+
+<section class="sun" id="ftour">
+ <div>
+  <h2 data-ar="الفطور حتى لـ 11:30">Le ftour, jusqu’à 11 h 30</h2>
+  <p data-ar="المسمن كيطيب قدامك، والبغرير كيوجد كل صباح. أملو ديالنا من سوس: لوز محمّص، زيت أركان وعسل.">Le msemen cuit devant vous, le baghrir se fait chaque matin. L’amlou vient du Souss : amandes grillées, huile d’argan, miel.</p>
+  <dl>
+   <div data-t="msemen"><dt data-ar="مسمن">Msemen</dt><dd>5 DH</dd></div>
+   <div data-t="baghrir"><dt data-ar="بغرير بالعسل">Baghrir au miel</dt><dd>6 DH</dd></div>
+   <div data-t="harcha"><dt data-ar="حرشة">Harcha</dt><dd>5 DH</dd></div>
+   <div data-t="amlou"><dt data-ar="أملو">Amlou</dt><dd>10 DH</dd></div>
+   <div class="all" data-t="*"><dt data-ar="الطاولة كاملة، مع نص نص">Toute la table, avec un noss noss</dt><dd>35 DH</dd></div>
+  </dl>
+ </div>
+ <svg class="table" id="tbl" viewBox="0 0 640 640" role="img" aria-label="Table vue de haut : msemen, baghrir, harcha, amlou, olives et un noss noss"></svg>
+</section>
+
+<section class="book light" id="table">
+ <div>
+  <h2 data-ar="نخليو ليك طاولة؟">On vous garde une table ?</h2>
+  <form id="f">
+   <label class="wide"><span data-ar="السمية">Votre nom</span><input name="n" autocomplete="given-name" required maxlength="40"></label>
+   <label><span data-ar="شحال ديال الناس">Personnes</span><select name="c"><option>1<option selected>2<option>3<option>4<option>5<option>6<option>8<option>10</select></label>
+   <label><span data-ar="الوقت">Heure</span><input name="h" type="time" value="17:30" min="06:30" max="22:30" required></label>
+   <p class="bubble" id="msg" aria-live="polite"></p>
+   <button class="btn wide" data-ar="صيفط فواتساب">Envoyer sur WhatsApp</button>
+  </form>
+ </div>
+ <div class="facts">
+  <h2 data-ar="فين كاينين">Où nous trouver</h2>
+  <p class="big" data-ar="كل نهار، من 6:30 حتى لـ 23:00">Tous les jours, de 6 h 30 à 23 h</p>
+  <p data-ar="فليلة الماتش، الشاشة الكبيرة كاينة لداخل، والتيراس كيبقى هاني.">Les soirs de match, le grand écran est à l’intérieur. La terrasse reste au calme.</p>
+  <iframe loading="lazy" title="Plan : Cité Dakhla, Agadir" src="https://www.google.com/maps?q=Cit%C3%A9+Dakhla,+Agadir&z=15&output=embed"></iframe>
+  <a href="https://www.google.com/maps/dir/?api=1&destination=Cit%C3%A9+Dakhla%2C+Agadir" data-ar="وريني الطريق">Itinéraire dans Google Maps</a>
+ </div>
+</section>
+</main>
+<footer><p data-ar="Noss Noss قهوة خيالية. هاد الموقع نموذج صاوبو رضا. © 2026، النسخ ممنوع.">Noss Noss est un café inventé. Ce site est un exemple réalisé par Reda. © 2026, copie interdite.</p><a href="https://byreda.art/websites">byreda.art</a></footer>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+// Reda's public WhatsApp number, so an owner can try the button for real
+const WA='212656452537';
+const C={foam:'#E9C79A',coffee:'#3D1B0C',milk:'#FFF4DF',lait:'#B87B4C',tea:'#C27A14',mint:'#3F9A4E',orange:'#FF9418',avocat:'#A8C552',fraise:'#E33F55'};
+// Layers from top to bottom, as a share of the glass
+const D=[
+ ['Noss noss','نص نص',12,'Moitié café, moitié lait','نص قهوة، نص حليب',[['foam',.08],['coffee',.42],['milk',.5]]],
+ ['Express','إكسبريس',10,'Court et serré','قصيرة ومركزة',[['foam',.05],['coffee',.22]]],
+ ['Café cassé','قهوة مهرسة',12,'Un express, une larme de lait','إكسبريس مع شوية ديال الحليب',[['foam',.06],['coffee',.34],['milk',.12]]],
+ ['Café au lait','قهوة بالحليب',14,'Grand verre, beaucoup de lait','كاس كبير، حليب بزاف',[['foam',.12],['lait',.8]]],
+ ['Thé à la menthe','أتاي بالنعناع',12,'Versé de haut, pour la mousse','مكبوب من لفوق، بالرزة ديالو',[['foam',.09],['tea',.66],['mint',.13]]],
+ ["Jus d’orange",'عصير الليمون',15,'Pressé à la commande','معصور فالبلاصة',[['orange',.92]]],
+ ["Jus d’avocat",'عصير لافوكا',22,'Avocat, lait, un peu de sucre','لافوكا، حليب وشوية سكر',[['avocat',.92]]],
+ ['Panaché','باناشي',22,'Avocat, fraise et orange, sans mélanger','لافوكا، فريز وليمون، بلا تخلاط',[['orange',.31],['fraise',.3],['avocat',.32]]],
+];
+const TOP=34,H=246; // liquid area inside the glass drawing
+function glass(id){
+ const body='M32 18 L46 268 Q48 288 68 288 L152 288 Q172 288 174 268 L188 18 Z',flutes=[62,86,110,134,158].map(x=>{const b=110+(x-110)*.8;return `<path d="M${x} 120 Q${x} 108 ${x-(x-110)*.03} 120 L${b} 276" stroke="#fff" stroke-opacity=".3" stroke-width="3" fill="none"/>`}).join('');
+ $('#'+id).innerHTML=`<defs><clipPath id="${id}c"><path d="M39 26 L52 264 Q54 280 70 280 L150 280 Q166 280 168 264 L181 26 Z"/></clipPath><filter id="${id}b" x="-10%" width="120%"><feGaussianBlur stdDeviation="0 2.6"/></filter></defs>
+ <ellipse cx="110" cy="302" rx="106" ry="17" fill="#C9D8D4"/><ellipse cx="110" cy="298" rx="106" ry="17" fill="#fff"/><ellipse cx="110" cy="297" rx="74" ry="10" fill="#DCE7E4"/>
+ <path d="${body}" fill="#fff" fill-opacity=".34"/>
+ <g clip-path="url(#${id}c)"><g filter="url(#${id}b)">${[0,1,2].map(()=>`<rect class="l" fill="#3D1B0C" x="20" width="180" height="${H}" transform="translate(0 0)" style="transform:translateY(${TOP+H}px) scaleY(0)"/>`).join('')}</g></g>
+ ${flutes}<path d="M46 30 L57 258 L70 262 L62 30 Z" fill="#fff" fill-opacity=".42"/><path d="M172 34 L161 256 L156 258 L165 34 Z" fill="#fff" fill-opacity=".25"/>
+ <path d="${body}" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="4"/><path d="M32 18 L46 268 Q48 288 68 288 L152 288 Q172 288 174 268 L188 18" fill="none" stroke="#07382E" stroke-opacity=".22" stroke-width="1.5"/>
+ <ellipse cx="110" cy="18" rx="78" ry="7" fill="#fff" fill-opacity=".45" stroke="#07382E" stroke-opacity=".25" stroke-width="1.5"/>
+ <g><path d="M176 280 l22 -7 13 9 -22 8z" fill="#fff"/><path d="M176 280 l13 10 0 14 -13 -10z" fill="#E3EAE8"/><path d="M189 290 l22 -8 0 14 -22 8z" fill="#CBD8D4"/></g>`;
+}
+function fill(id,layers){
+ let y=TOP+H-layers.reduce((s,l)=>s+l[1],0)*H;
+ $$('#'+id+' .l').forEach((r,i)=>{const l=layers[i],h=l?l[1]:0;if(l)r.style.fill=C[l[0]];r.style.transform=`translateY(${y}px) scaleY(${h})`;y+=h*H});
+}
+glass('g1');glass('g2');
+
+let ar=false,cur=0;
+const list=$('#list');
+list.innerHTML=D.map((d,i)=>`<li><button type="button" data-n="${i}"><strong data-ar="${d[1]}">${d[0]}</strong><span class="p">${d[2]} DH</span><small data-ar="${d[4]}">${d[3]}</small></button></li>`).join('');
+function pick(i){cur=i;fill('g2',D[i][5]);$$('button',list).forEach((b,k)=>b.setAttribute('aria-pressed',k===i));$('#g2').setAttribute('aria-label',D[i][ar?1:0]+', '+D[i][ar?4:3])}
+list.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.n)});
+list.addEventListener('pointerover',e=>{const b=e.target.closest('button');if(b&&e.pointerType==='mouse'&&+b.dataset.n!==cur)pick(+b.dataset.n)});
+
+// Breakfast table seen from above
+(()=>{
+ const plate=(x,y,r)=>`<circle cx="${x+5}" cy="${y+8}" r="${r}" fill="#07382E" opacity=".16"/><circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/><circle cx="${x}" cy="${y}" r="${r*.78}" fill="none" stroke="#0A5A49" stroke-width="3" opacity=".85"/>`;
+ const spots=(x,y,r,n,f)=>Array.from({length:n},(_,i)=>{const a=i*2.39996,d=r*Math.sqrt((i+.5)/n);return f(x+d*Math.cos(a),y+d*Math.sin(a),i)}).join('');
+ const g=(i,s)=>`<g data-i="${i}">${s}</g>`;
+ $('#tbl').innerHTML=`<circle cx="330" cy="334" r="300" fill="#07382E" opacity=".18"/><circle cx="320" cy="320" r="300" fill="#8FA5A3"/><circle cx="320" cy="316" r="296" fill="#CFDBDA"/><circle cx="320" cy="316" r="278" fill="none" stroke="#B4C5C3" stroke-width="3"/>`
+ +g('msemen',plate(225,215,122)+`<g transform="rotate(-9 225 215)">${[[10,8,'#C98634'],[3,2,'#DE9F48'],[-5,-5,'#EDBB68']].map(([dx,dy,c])=>`<rect x="${157+dx}" y="${147+dy}" width="136" height="136" rx="12" fill="${c}"/>`).join('')}<path d="M152 187 H288 M197 142 V278 M243 142 V278 M152 233 H288" stroke="#D79A45" stroke-width="3" opacity=".7"/>${[[176,166,15,9],[222,206,20,12],[262,172,12,8],[186,252,13,8],[258,250,17,10],[232,158,8,5],[170,212,8,6]].map(([x,y,a,b])=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="#A8621F" opacity=".55"/>`).join('')}</g>`)
+ +g('baghrir',plate(440,250,98)+`<circle cx="444" cy="256" r="74" fill="#C98431"/><circle cx="440" cy="250" r="74" fill="#F3C46C"/>${spots(440,250,68,120,(x,y,i)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${1.6+(i*7%5)*.45}" fill="#B9762B"/>`)}<path d="M396 236 q22 -34 52 -14 t42 4 q6 22 -20 28 t-34 26 q-26 6 -22 -18 t-18 -26z" fill="#E88F0C" opacity=".62"/><path d="M412 232 q14 -16 30 -8" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/>`)
+ +g('harcha',plate(262,448,92)+`<circle cx="266" cy="454" r="66" fill="#BE8434"/><circle cx="262" cy="448" r="66" fill="#F0CD85"/><circle cx="262" cy="448" r="50" fill="#DDA350" opacity=".6"/>${spots(262,448,62,150,(x,y,i)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.5" fill="${i%3?'#FBE6B4':'#A86C24'}"/>`)}<path d="M262 448 L318 412 M262 448 L322 474" stroke="#A56A24" stroke-width="3"/>`)
+ +g('amlou',`<circle cx="417" cy="428" r="60" fill="#07382E" opacity=".16"/><circle cx="412" cy="420" r="60" fill="#0A5A49"/><circle cx="412" cy="420" r="50" fill="#07382E"/><circle cx="412" cy="422" r="47" fill="#8C4A17"/><path d="M412 422 m-4 0 a8 8 0 1 1 10 8 a20 20 0 1 1 14 -24 a32 32 0 1 1 -48 -2" fill="none" stroke="#C57A34" stroke-width="7" stroke-linecap="round"/><path d="M436 396 a34 34 0 0 1 10 22" stroke="#FFD27A" stroke-width="5" stroke-linecap="round" fill="none"/>`)
+ +g('olives',`<circle cx="350" cy="104" r="44" fill="#07382E" opacity=".16"/><circle cx="346" cy="98" r="44" fill="#fff"/><circle cx="346" cy="98" r="36" fill="#DDE7E4"/>${[[332,84,20],[354,80,-30],[368,98,60],[350,104,10],[328,106,-50],[344,122,30],[364,118,-15]].map(([x,y,r],i)=>`<g transform="rotate(${r} ${x} ${y})"><ellipse cx="${x}" cy="${y}" rx="13" ry="9.5" fill="${i%3?'#4A2338':'#7E8B2C'}"/><ellipse cx="${x-4}" cy="${y-3}" rx="4" ry="2" fill="#fff" opacity=".5"/></g>`).join('')}`)
+ +g('noss',`<circle cx="525" cy="396" r="52" fill="#07382E" opacity=".16"/><circle cx="520" cy="388" r="52" fill="#fff"/><circle cx="520" cy="388" r="35" fill="#E5EEEB" stroke="#A9BDB8" stroke-width="2"/><circle cx="520" cy="388" r="30" fill="#B06F3C"/><path d="M490 388 a30 30 0 0 0 60 0 q-15 -10 -30 0 t-30 0z" fill="#FFF1D8"/>`);
+ const on=t=>$$('#tbl [data-i]').forEach(x=>x.classList.toggle('on',t===x.dataset.i||t==='*'));
+ $$('dl [data-t]').forEach(r=>{r.addEventListener('pointerenter',()=>on(r.dataset.t));r.addEventListener('pointerleave',()=>on(''))});
+})();
+
+// Open from 6:30 to 23:00, Agadir time whatever the visitor's phone says
+const isOpen=m=>m>=390&&m<1380;
+console.assert(!isOpen(389)&&isOpen(390)&&isOpen(1379)&&!isOpen(1380));
+function status(){
+ const [h,m]=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Casablanca',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date()).split(':').map(Number),o=isOpen(h*60+m);
+ $('#open').textContent=ar?(o?'محلولين دابا، حتى لـ 23:00':'سادّين دابا، كنحلّو فـ 6:30'):(o?"Ouvert maintenant, jusqu’à 23 h":'Fermé pour le moment, ouverture à 6 h 30');
+}
+const f=$('#f');
+function message(){
+ const n=f.n.value.trim(),c=f.c.value,h=f.h.value;
+ return ar?`السلام، بغيت طاولة لـ ${c} مع ${h}${n?`، السمية ${n}`:''}. (تجربة من الموقع النموذجي)`:`Bonjour, une table pour ${c} à ${h.replace(':',' h ')}${n?`, au nom de ${n}`:''}, s’il vous plaît. (Essai depuis le site d’exemple)`;
+}
+const show=()=>$('#msg').textContent=message();
+f.addEventListener('input',show);
+f.addEventListener('submit',e=>{e.preventDefault();open(`https://wa.me/${WA}?text=${encodeURIComponent(message())}`,'_blank','noopener')});
+
+$$('[data-ar]').forEach(e=>e.dataset.fr=e.textContent);
+$('.lang').addEventListener('click',e=>{
+ ar=!ar;const r=document.documentElement;r.lang=ar?'ar':'fr';r.dir=ar?'rtl':'ltr';
+ $$('[data-ar]').forEach(x=>x.textContent=x.dataset[ar?'ar':'fr']);
+ e.target.textContent=ar?'Français':'العربية';e.target.lang=ar?'fr':'ar';
+ status();show();pick(cur);
+});
+status();setInterval(status,60000);show();pick(0);
+requestAnimationFrame(()=>requestAnimationFrame(()=>fill('g1',[['foam',.08],['coffee',.452],['milk',.468]])));
+</script>
+<script>
+// A copy of this page on another address, or inside another site, only shows where the original is.
+if(top!==self||!/^(www\.)?byreda\.art$|^localhost$|^127\.0\.0\.1$/.test(location.hostname))document.documentElement.innerHTML='<body style="font:20px/1.5 system-ui;padding:12vw">Copie non autorisée. Le site original a été créé par Reda : <a target="_top" href="https://byreda.art/websites">byreda.art</a></body>';
+</script>
+</body>
+</html>

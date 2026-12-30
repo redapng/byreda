@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<!--
+  © 2026 Reda, byreda.art. Tous droits réservés.
+  Design, illustrations et code : copie, revente ou réutilisation interdites sans accord écrit.
+-->
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dfira, salon de coiffure à Agadir (site d’exemple)</title>
+<meta name="description" content="Site d’exemple pour un salon de coiffure inventé à Agadir, réalisé par Reda.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#BFCAF1">
+<link rel="icon" href="/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700&display=swap">
+<style>
+:root{--sky:#BFCAF1;--ink:#2C0F2E;--ribbon:#D31F4C;--pale:#F4F1FF;--hair:#8A2F1A;--bw:min(23vw,300px);--pad:clamp(20px,5vw,76px);--pen:"Aref Ruqaa",serif}
+@property --hair{syntax:'<color>';inherits:true;initial-value:#8A2F1A}
+*{box-sizing:border-box;margin:0}
+html{overflow-x:clip;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{position:relative;overflow-x:clip;background:var(--sky);color:var(--ink);font:400 1.15rem/1.55 Tajawal,system-ui,sans-serif;transition:--hair .5s}
+h1,h2{font-family:var(--pen);font-weight:700;line-height:1;text-wrap:balance}
+h2{font-size:clamp(2.8rem,6.4vw,5.6rem);margin-bottom:.45em}
+[lang=ar] h2{line-height:1.35}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ribbon);outline-offset:3px}
+
+/* One braid, from the top of the page to the last section. It is plaited as far as you have scrolled. */
+.hair{position:absolute;z-index:1;top:0;inset-inline-end:clamp(-34px,calc(9vw - 60px),110px);width:var(--bw);pointer-events:none}
+.hair svg{position:absolute;inset:0;width:100%;height:100%}
+.hair .bow{inset:auto;left:50%;width:112%;height:auto;translate:-50% -46%}
+
+main>section,header,footer{padding-inline:var(--pad)}
+main>section>*,header>*{max-width:calc(100% - var(--bw) - 5vw)}
+header{min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding-block:22px 40px}
+.top{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center}
+.lang{background:none;border:0;padding:10px 0;font-weight:700;text-decoration:underline;text-underline-offset:5px}
+h1{font-size:clamp(5.2rem,21vw,20rem);line-height:.82;margin-inline-start:-.04em}
+h1 span{display:block}
+h1 [lang=ar]{font-size:.52em;line-height:1.15;color:var(--ribbon)}
+.lead{font-size:clamp(1.3rem,2.1vw,1.8rem);line-height:1.35;width:28ch}
+.shades{border:0;padding:0}
+.shades legend{font-weight:700;padding:0 0 12px}
+.shades div{display:flex;flex-wrap:wrap;gap:12px}
+.shades button{width:48px;height:48px;border-radius:50%;border:3px solid var(--sky);background:var(--c);box-shadow:0 0 0 2px transparent;transition:box-shadow .2s}
+.shades [aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+.shades output{display:block;margin-top:10px;min-height:1.6em}
+
+/* Tick what you want, the visit adds up */
+.care{padding-block:clamp(70px,10vw,150px)}
+.set+.set{margin-top:44px}
+.set h3{font:700 1.7rem/1.2 var(--pen);margin-bottom:8px}
+.care label{display:grid;grid-template-columns:34px 1fr auto;gap:4px 14px;align-items:center;min-height:62px;border-radius:14px;padding:10px 14px;margin-inline:-14px;cursor:pointer}
+.care label:hover{background:#D3DBF7}
+.care input{appearance:none;width:30px;height:30px;border:2.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;margin:0;cursor:pointer}
+.care input:checked{background:var(--ribbon);border-color:var(--ribbon)}
+.care input:checked::after{content:"";width:13px;height:7px;border:solid #fff;border-width:0 0 3px 3px;rotate:-45deg;translate:0 -2px}
+.care label:has(:checked){background:var(--pale)}
+.care b{font-size:1.3rem;font-weight:500;line-height:1.25}
+.care small{font-size:1rem}
+.care .m{text-align:end;font-size:1.2rem;font-weight:700;white-space:nowrap}
+.care .m small{display:block;font-weight:400}
+
+/* Wedding */
+main>.bride{position:relative;overflow:clip;background:var(--ink);color:var(--pale);padding-block:clamp(80px,11vw,160px)}
+.bride svg{position:absolute;max-width:none;width:min(760px,110vw);inset-inline-start:-18%;bottom:-34%;color:#8A3A5E;opacity:.55}
+.bride ol{position:relative;list-style:none;padding:0;display:grid;gap:30px;width:640px}
+.bride li{display:grid;grid-template-columns:9.5rem 1fr;gap:20px;align-items:baseline;font-size:1.3rem;line-height:1.4}
+.bride strong{font:700 1.8rem/1.1 var(--pen);color:#FFB3C6}
+.bride h2{position:relative}
+
+/* Booking */
+.when{padding-block:clamp(80px,11vw,150px)}
+.when fieldset{border:0;padding:0;margin-bottom:34px}
+.when legend{font-weight:700;margin-bottom:12px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips button{min-height:52px;padding:6px 18px;border:2.5px solid var(--ink);border-radius:26px;background:none;font-weight:500}
+.chips [aria-pressed=true]{background:var(--ink);color:var(--pale)}
+.sum{font-size:clamp(1.3rem,2.2vw,1.7rem);line-height:1.4;margin-bottom:24px}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:62px;padding:4px 34px 0;border:0;border-radius:31px;background:var(--ribbon);color:#fff;font-weight:700;font-size:1.2rem;text-decoration:none}
+.go:active{transform:translateY(2px)}
+.info{margin-top:50px}
+footer{position:relative;z-index:2;background:var(--ribbon);color:#fff;padding-block:30px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 40px}
+
+/* Running total */
+.bar{position:fixed;z-index:5;inset:auto 0 0;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px var(--pad);background:var(--ink);color:var(--pale);translate:0 110%;transition:translate .3s cubic-bezier(.2,.8,.2,1);visibility:hidden}
+.bar.on{translate:0 0;visibility:visible}
+.bar b{font-size:1.25rem}
+.bar .go{min-height:48px;padding-inline:24px;font-size:1.05rem}
+
+@media(max-width:700px){
+ :root{--bw:25vw}
+ .hair{inset-inline-end:-3vw}
+ main>section>*,header>*{max-width:calc(100% - 24vw)}
+ .lead{font-size:1.2rem}
+ .bride li{font-size:1.15rem}
+ h1{font-size:25vw}
+ .care label{grid-template-columns:32px 1fr;margin-inline:-8px;padding:12px 8px}
+ .care .m{grid-column:2;text-align:start}
+ .care .m small{display:inline}
+ .bride li{grid-template-columns:1fr;gap:4px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,body{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="hair" aria-hidden="true">
+ <svg id="loose"><defs><pattern id="pl" patternUnits="userSpaceOnUse"></pattern></defs><rect width="100%" height="100%" fill="url(#pl)"/></svg>
+ <svg id="plait"><defs><pattern id="pb" patternUnits="userSpaceOnUse"></pattern></defs><rect width="100%" height="100%" fill="url(#pb)"/></svg>
+ <svg class="bow" viewBox="0 0 200 130"><path d="M92 62 Q60 96 40 128 L62 118 L72 130 Q92 96 104 68Z" fill="#A81238"/><path d="M108 62 Q140 92 156 126 L136 118 L128 130 Q106 98 96 68Z" fill="#B9153F"/><path d="M100 60 Q48 4 14 18 Q-6 40 12 78 Q40 96 100 60Z" fill="#D31F4C"/><path d="M100 60 Q152 4 186 18 Q206 40 188 78 Q160 96 100 60Z" fill="#D31F4C"/><path d="M100 60 Q58 34 26 42 M100 60 Q60 66 30 70 M100 60 Q142 34 174 42 M100 60 Q140 66 170 70" stroke="#8F0F30" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="80" y="40" width="40" height="42" rx="13" fill="#EE4870"/></svg>
+</div>
+<header>
+ <div class="top"><span data-ar="موقع تجريبي">Site d’exemple</span><a href="#soins" data-ar="الخدمات والأثمنة">Soins et prix</a><a href="#mariee" data-ar="العروسة">Mariée</a><button class="lang" type="button" lang="ar">العربية</button></div>
+ <h1 aria-label="Dfira"><span aria-hidden="true">Dfira</span><span lang="ar" aria-hidden="true">ضفيرة</span></h1>
+ <p class="lead" data-ar="صالون للعيالات فأكادير. جلسي، حنا نتكلفو بشعرك.">Un salon pour femmes à Agadir. Installez-vous, on s’occupe de vos cheveux.</p>
+ <fieldset class="shades"><legend data-ar="جربي لون على الضفيرة">Essayez une couleur sur la tresse</legend><div id="shades"></div><output id="shade"></output></fieldset>
+</header>
+<main>
+ <section class="care" id="soins"><h2 data-ar="شنو بغيتي اليوم؟">De quoi avez-vous envie ?</h2><div id="sets"></div></section>
+ <section class="bride" id="mariee">
+  <svg id="henna" viewBox="-300 -300 600 600" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
+  <h2 data-ar="العرس كيبدا شهر قبل">Le mariage commence un mois avant</h2>
+  <ol>
+   <li><strong data-ar="شهر قبل">Un mois</strong><span data-ar="تجربة التسريحة والمكياج، مع القفطان ديالك.">Essai coiffure et maquillage, avec votre caftan.</span></li>
+   <li><strong data-ar="يومين قبل">Deux jours</strong><span data-ar="حمّام، صابون بلدي وغاسول.">Hammam, savon noir et ghassoul.</span></li>
+   <li><strong data-ar="ليلة قبل">La veille</strong><span data-ar="الحنّة ليك ولصحاباتك، فالصالون ولا فالدار.">Henné pour vous et vos amies, au salon ou à la maison.</span></li>
+   <li><strong data-ar="النهار الكبير">Le jour J</strong><span data-ar="كنجيو عندك من 9 ديال الصباح، ونبقاو معاك فكل لبسة.">On vient chez vous dès 9 h, et on reste pour chaque changement de tenue.</span></li>
+  </ol>
+ </section>
+ <section class="when" id="rdv">
+  <h2 data-ar="وقتاش نشوفوك؟">On se voit quand ?</h2>
+  <fieldset><legend data-ar="النهار">Le jour</legend><div class="chips" id="days"></div></fieldset>
+  <fieldset><legend data-ar="الساعة">L’heure</legend><div class="chips" id="hours"></div></fieldset>
+  <p class="sum" id="sum" aria-live="polite"></p>
+  <a class="go" id="send" target="_blank" rel="noopener" data-ar="صيفطي فواتساب">Envoyer sur WhatsApp</a>
+  <p class="info" data-ar="من الثلاثاء للأحد، من 10:00 حتى لـ 20:00. الإثنين سادّين.">Du mardi au dimanche, de 10 h à 20 h. Fermé le lundi.</p>
+ </section>
+</main>
+<footer><p data-ar="Dfira صالون خيالي. هاد الموقع نموذج صاوبو رضا. © 2026، النسخ ممنوع.">Dfira est un salon inventé. Ce site est un exemple réalisé par Reda. © 2026, copie interdite.</p><a href="https://byreda.art/websites">byreda.art</a></footer>
+<div class="bar" id="bar"><b id="total"></b><a class="go" href="#rdv" data-ar="ختاري الوقت">Choisir l’heure</a></div>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+// Reda's public WhatsApp number, so an owner can try the button for real
+const WA='212656452537';
+let ar=false;
+const t=a=>a[ar?1:0];
+
+/* Braid: every lobe is one lock of hair crossing to the other side */
+const hair=$('.hair'),plait=$('#plait'),loose=$('#loose'),bow=$('.bow');
+function draw(){
+ const w=hair.clientWidth,s=Math.round(w*.62),X=x=>(x*w).toFixed(1),lock=(y,m)=>{
+  const x=v=>X(m?1-v:v),Y=v=>(y+v*s).toFixed(1);
+  const strand=(a,b)=>`M${x(.36+a*.3)} ${Y(-.12+a*.12)} C${x(.02+a*.34)} ${Y(.1+a*.12)} ${x(.02+a*.42)} ${Y(.72-a*.06)} ${x(.56+a*.06)} ${Y(1.32-a*.2)}`;
+  return `<path d="M${x(.5)} ${Y(-.16)} C${x(.1)} ${Y(-.2)} ${x(-.06)} ${Y(.35)} ${x(.1)} ${Y(.72)} C${x(.2)} ${Y(1.0)} ${x(.42)} ${Y(1.2)} ${x(.62)} ${Y(1.44)} C${x(.72)} ${Y(1.1)} ${x(.74)} ${Y(.72)} ${x(.62)} ${Y(.42)} C${x(.56)} ${Y(.24)} ${x(.54)} ${Y(.02)} ${x(.5)} ${Y(-.16)}Z" fill="var(--hair)" stroke="color-mix(in oklab,var(--hair),#12040c 62%)" stroke-width="${X(.014)}"/>`
+  +[.12,.34,.56,.78].map((a,i)=>`<path d="${strand(a)}" fill="none" stroke="${i%2?'color-mix(in oklab,var(--hair),#12040c 34%)':'color-mix(in oklab,var(--hair),#fff 30%)'}" stroke-width="${X(i%2?.012:.02)}" stroke-linecap="round"/>`).join('');
+ };
+ const p=$('#pb');p.setAttribute('width',w);p.setAttribute('height',s);
+ p.innerHTML=[-2,-1,0,1].map(i=>lock(i*s,0)+lock((i+.5)*s,1)).join('');
+ const L=s*4,q=$('#pl');q.setAttribute('width',w);q.setAttribute('height',L);
+ q.innerHTML=`<rect x="${X(.12)}" width="${X(.76)}" height="${L}" fill="color-mix(in oklab,var(--hair),#12040c 34%)"/>`+Array.from({length:13},(_,i)=>{const b=.12+i*.063,a=.035*Math.sin(i*1.7)+.03,k=i%3;return `<path d="M${X(b)} 0 C${X(b+a)} ${L*.17} ${X(b+a)} ${L*.33} ${X(b)} ${L*.5} S${X(b-a)} ${L*.83} ${X(b)} ${L}" fill="none" stroke="${k===0?'var(--hair)':k===1?'color-mix(in oklab,var(--hair),#12040c 34%)':'color-mix(in oklab,var(--hair),#fff 18%)'}" stroke-width="${X(.078)}" stroke-linecap="square"/>`}).join('');
+ hair.style.height=($('#rdv').offsetTop+$('#rdv').offsetHeight*.8)+'px';
+ weave();
+}
+function weave(){
+ const h=hair.offsetHeight,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const max=document.documentElement.scrollHeight-innerHeight,p=still?1:Math.min(1,scrollY/(max*.97||1)),w=hair.clientWidth,end=h-w*.62;
+ const y=Math.min(end,innerHeight*.5+p*(end-innerHeight*.5));
+ plait.style.clipPath=`inset(0 -20% ${h-y}px -20%)`;loose.style.clipPath=`inset(${y-4}px 10% 0 10% round 0 0 ${w*.4}px ${w*.4}px / 0 0 ${w*.5}px ${w*.5}px)`;bow.style.top=y+'px';
+}
+addEventListener('scroll',()=>requestAnimationFrame(weave),{passive:true});
+new ResizeObserver(draw).observe(document.body);
+
+const SH=[['#8A2F1A','Henné','حنّة'],['#1E1518','Noir','كحل'],['#4A2A1B','Châtain','قسطلي'],['#B5541C','Cuivre','نحاسي'],['#C8964A','Miel','عسلي'],['#5E1230','Prune','برقوقي']];
+$('#shades').innerHTML=SH.map((s,i)=>`<button type="button" style="--c:${s[0]}" data-i="${i}"></button>`).join('');
+let sh=0;
+function shade(i){sh=i;document.body.style.setProperty('--hair',SH[i][0]);$('#shade').textContent=SH[i][ar?2:1];$$('#shades button').forEach((b,k)=>{b.setAttribute('aria-pressed',k===i);b.setAttribute('aria-label',SH[k][ar?2:1])})}
+$('#shades').onclick=e=>{const b=e.target.closest('button');if(b)shade(+b.dataset.i)};
+
+// name fr, name ar, minutes, price in DH
+const SETS=[
+ [['Cheveux','الشعر'],[['Brushing','براشينغ',45,60],['Coupe et brushing','قصّة وبراشينغ',60,120],['Couleur racines','صباغة الجذور',90,180],['Tresses','ضفاير',60,80],['Soin à l’huile d’argan','علاج بزيت أركان',30,90]]],
+ [['Mains et pieds','اليدين والرجلين'],[['Manucure','مانيكير',30,60],['Vernis semi-permanent','فيرني سومي بيرمانون',45,120],['Pédicure','بيديكير',45,90]]],
+ [['Henné et visage','الحنّة والوجه'],[['Henné, deux mains','حنّة، جوج يدين',40,70],['Sourcils au fil','الحواجب بالخيط',15,30],['Maquillage de soirée','مكياج ديال السهرة',60,200]]],
+];
+const ALL=SETS.flatMap(s=>s[1]),sel=new Set([1]);
+const mins=m=>{const h=Math.floor(m/60),r=m%60;return ar?(h?`${h} س`:'')+(h&&r?' ':'')+(r?`${r} د`:''):(h?`${h} h`:'')+(h&&r?' ':'')+(r?`${r}${h?'':' min'}`:'')};
+const total=()=>[...sel].reduce((a,i)=>[a[0]+ALL[i][2],a[1]+ALL[i][3]],[0,0]);
+console.assert(mins(105)==='1 h 45'&&mins(45)==='45 min'&&total()[1]===120);
+function sets(){let n=0;$('#sets').innerHTML=SETS.map(([h,l])=>`<div class="set"><h3>${t(h)}</h3>${l.map(x=>{const i=n++;return `<label><input type="checkbox" value="${i}"${sel.has(i)?' checked':''}><b>${t(x)}</b><span class="m">${x[3]} ${ar?'درهم':'DH'} <small>${mins(x[2])}</small></span></label>`}).join('')}</div>`).join('')}
+$('#sets').onchange=e=>{const i=+e.target.value;e.target.checked?sel.add(i):sel.delete(i);sum()};
+
+// The next six days the salon is open (closed on Monday)
+const DAYS=[];for(let d=new Date(),k=1;DAYS.length<6;k++){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+k);if(x.getDay()!==1)DAYS.push(x)}
+const HOURS=['10:00','11:30','14:00','15:30','17:00','18:30'];
+let day=0,hour=2;
+const dayName=d=>new Intl.DateTimeFormat(ar?'ar-MA':'fr-FR',{weekday:'long',day:'numeric',month:'long'}).format(d);
+const clock=h=>ar?h:h.replace(':',' h ').replace(' 00','');
+function chips(){
+ $('#days').innerHTML=DAYS.map((d,i)=>`<button type="button" aria-pressed="${i===day}" data-i="${i}">${dayName(d)}</button>`).join('');
+ $('#hours').innerHTML=HOURS.map((h,i)=>`<button type="button" aria-pressed="${i===hour}" data-i="${i}">${clock(h)}</button>`).join('');
+}
+const press=(id,set)=>$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;set(+b.dataset.i);$$('button',$(id)).forEach(x=>x.setAttribute('aria-pressed',x===b));sum()};
+press('#days',i=>day=i);press('#hours',i=>hour=i);
+function sum(){
+ const [m,p]=total(),l=[...sel].sort((a,b)=>a-b).map(i=>t(ALL[i])),w=`${dayName(DAYS[day])} ${ar?'مع':'à'} ${clock(HOURS[hour])}`;
+ $('#total').textContent=ar?`${p} درهم، ${mins(m)}`:`${p} DH, ${mins(m)}`;
+ $('#sum').textContent=l.length?`${l.join(ar?'، ':', ')}${ar?'،':','} ${w}. ${$('#total').textContent}.`:(ar?'ختاري خدمة وحدة على الأقل.':'Choisissez au moins un soin.');
+ const msg=ar?`السلام، بغيت موعد ${w}: ${l.join('، ')}. (تجربة من الموقع النموذجي)`:`Bonjour, je voudrais un rendez-vous ${w} : ${l.join(', ')}. (Essai depuis le site d’exemple)`;
+ $('#send').href=l.length?`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`:'#soins';$('#send').target=l.length?'_blank':'';
+ bar();
+}
+let near=false;
+function bar(){$('#bar').classList.toggle('on',near&&sel.size>0)}
+new IntersectionObserver(e=>{near=e[0].isIntersecting;bar()},{rootMargin:'-35% 0px -35% 0px'}).observe($('#soins'));
+
+// Henna rosette
+(()=>{const ring=(n,p,o=0)=>Array.from({length:n},(_,i)=>`<g transform="rotate(${(i+o)*360/n})">${p}</g>`).join('');
+$('#henna').innerHTML='<circle r="26"/><circle r="10" fill="currentColor"/>'+ring(8,'<path d="M0 -32 C-26 -58 -16 -88 0 -104 C16 -88 26 -58 0 -32Z M0 -52 V-80"/>')+'<circle r="116"/>'+ring(24,'<circle cy="-130" r="6" fill="currentColor"/>')+ring(16,'<path d="M-26 -146 C-30 -186 -10 -196 0 -218 C10 -196 30 -186 26 -146 M0 -160 C-10 -174 -6 -184 0 -192 C6 -184 10 -174 0 -160Z"/>')+ring(16,'<circle cy="-236" r="5" fill="currentColor"/><path d="M0 -222 V-226"/>')+ring(32,'<path d="M-24 -262 Q0 -296 24 -262"/>')+'<circle r="252"/>'})();
+
+$$('[data-ar]').forEach(e=>e.dataset.fr=e.textContent);
+$('.lang').onclick=e=>{ar=!ar;const r=document.documentElement;r.lang=ar?'ar':'fr';r.dir=ar?'rtl':'ltr';$$('[data-ar]').forEach(x=>x.textContent=x.dataset[ar?'ar':'fr']);e.target.textContent=ar?'Français':'العربية';e.target.lang=ar?'fr':'ar';all()};
+function all(){sets();chips();shade(sh);sum();draw()}
+all();
+</script>
+<script>
+// A copy of this page on another address, or inside another site, only shows where the original is.
+if(top!==self||!/^(www\.)?byreda\.art$|^localhost$|^127\.0\.0\.1$/.test(location.hostname))document.documentElement.innerHTML='<body style="font:20px/1.5 system-ui;padding:12vw">Copie non autorisée. Le site original a été créé par Reda : <a target="_top" href="https://byreda.art/websites">byreda.art</a></body>';
+</script>
+</body>
+</html>

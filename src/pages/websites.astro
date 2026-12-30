@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import Pic from '../components/Pic.astro';
+import { site } from '../data/site';
+import noss from '../assets/websites/noss-noss.jpg';
+import dfira from '../assets/websites/dfira.jpg';
+
+// Invented businesses, and the page says so. The live samples are plain files in public/demo.
+const samples = [
+  { name: 'Noss Noss', kind: 'A café', text: 'Its name means half and half: half coffee, half milk. So the wall, the letters and the glass all change at the same line. Tap a drink and the glass fills with it.', image: noss, alt: 'Café website: a glass of coffee and milk stands on a line that splits the page into white and green', href: '/demo/noss-noss/' },
+  { name: 'Dfira', kind: 'A hair salon', text: 'Its name means braid. One hangs down the whole page and gets plaited while you scroll. Try a hair colour on it, tick what you want, and the price adds up.', image: dfira, alt: 'Hair salon website: a long red-brown braid tied with a pink bow hangs next to the name Dfira', href: '/demo/dfira/' },
+];
+---
+<Base
+  title="Websites for cafés, salons and small businesses | Reda"
+  description="Reda designs and builds websites for small businesses, each around one idea of its own. Open two working samples: a café and a hair salon."
+  image={noss}
+  imageAlt={samples[0].alt}
+>
+  <section class="hero">
+    <h1>Websites with an idea in them</h1>
+    <p class="intro">A café should not look like a dentist. I start from what makes the place itself, then I design and build the page around it.</p>
+  </section>
+
+  <section class="sites" aria-label="Samples">
+    {samples.map((s, i) => (
+      <article>
+        <a href={s.href} aria-label={`Open the ${s.name} sample`}><Pic src={s.image} alt={s.alt} sizes="(min-width: 900px) 66vw, 100vw" loading={i ? 'lazy' : 'eager'} /></a>
+        <div>
+          <h2>{s.name}</h2>
+          <p><strong>{s.kind}.</strong> {s.text}</p>
+          <p class="go"><a class="button" href={s.href}>Open the site</a></p>
+        </div>
+      </article>
+    ))}
+    <p class="small">Both places are invented, to show how I work. Yours gets its own idea, with your photos, prices and menu. The designs, drawings and code are mine, so please don’t copy them.</p>
+  </section>
+
+  <section class="rules">
+    <h2>What you get</h2>
+    <ul>
+      <li><h3>Made for phones first</h3><p>Your hours, your prices and a WhatsApp button, easy to find with one thumb.</p></li>
+      <li><h3>In your languages</h3><p>French, Arabic or English, with a button to switch.</p></li>
+    </ul>
+    <ul>
+      <li><h3>Safe from the start</h3><p>A secure connection, a domain in your own name and a backup copy.</p></li>
+      <li><h3>More when you need it</h3><p>Saved bookings, or a private page to change your prices yourself. I price that part before I start.</p></li>
+    </ul>
+  </section>
+
+  <section class="ask">
+    <h2>What’s your place like?</h2>
+    <p>Send me its name and what people come for. I’ll tell you what I would build.</p>
+    <p class="go"><a class="button" href="/contact">Tell me about it</a> <a href={site.whatsapp}>WhatsApp</a></p>
+  </section>
+</Base>

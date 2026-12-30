@@ -8,6 +8,7 @@ import { work, works } from '../data/works';
 import { site } from '../data/site';
 import { person } from '../data/person';
 import reda from '../assets/brand/reda.jpg';
+import dfira from '../assets/websites/dfira.jpg';
 import peek from '../assets/animation/peek.webp';
 import Sketch from '../assets/build/sketch.svg';
 import Rings from '../assets/build/rings.svg';
@@ -26,6 +27,7 @@ const headline = ['I’m Reda,', 'visual', 'storyteller.'];
 const doors = [
   { name: 'Thumbnails', text: 'YouTube thumbnails that get the click. From $20.', href: '/thumbnails' },
   { name: 'Branding', text: 'Logos, colours and type that fit together.', href: '/identity' },
+  { name: 'Websites', text: 'For cafés, salons and small businesses. Try two samples.', href: '/websites' },
   { name: 'Animation', text: 'Strange true stories, told as cartoons.', href: '/animation' },
   { name: 'YouTube', text: 'Long videos on my own channel, in Arabic: AI, ideas and why I create.', href: `${site.youtube}/videos` },
   { name: 'Photo and video', text: 'I love shooting both. Nothing to show here yet.' },
@@ -41,14 +43,14 @@ const spare = works.filter((w) => !few.includes(w)).slice(0, 14);
 ---
 <Base
   title="Reda, visual storyteller | byreda.art"
-  description="I’m Reda (@redapng), a visual storyteller. I make YouTube thumbnails, branding, cartoons and videos. Watch a thumbnail get made, then see the work."
+  description="I’m Reda (@redapng), a visual storyteller. I make YouTube thumbnails, branding, websites, cartoons and videos. Watch a thumbnail get made, then see the work."
   schema={{ '@graph': [{ '@type': 'WebSite', '@id': `${site.url}/#site`, name: 'byreda.art', alternateName: [site.fullName, 'Reda Badredine', 'Reda Art', 'By Reda'], url: `${site.url}/`, publisher: { '@id': person['@id'] } }, person] }}
 >
   <section class="hero hello">
     <Pic class="portrait" src={reda} alt="Reda, in a black jacket, looking straight at the camera" sizes="(min-width: 900px) 42vw, 100vw" loading="eager" fetchpriority="high" />
     <div>
       <h1 aria-label={headline.join(' ')}>{headline.map((w, i) => <span aria-hidden="true" style={`--i:${i}`}>{w} </span>)}</h1>
-      <p>I fit a whole story into one picture. Mostly YouTube thumbnails, and also branding, cartoons and videos.</p>
+      <p>I fit a whole story into one picture. Mostly YouTube thumbnails, and also branding, websites, cartoons and videos.</p>
       <p class="go"><a class="button" href="#do">See what I do</a> <a href="/about">More about me</a></p>
     </div>
   </section>
@@ -63,6 +65,7 @@ const spare = works.filter((w) => !few.includes(w)).slice(0, 14);
             <span><strong>{name}</strong> {text}</span>
             {name === 'Thumbnails' && <Pic src={work('who-won-the-car').image} alt="" sizes={small} />}
             {name === 'Branding' && <span class="tile"><Logo full /></span>}
+            {name === 'Websites' && <Pic src={dfira} alt="" sizes={small} />}
             {name === 'Animation' && <video class="peek" muted playsinline preload="none" width="560" height="316" poster={still.src} src="/video/peek.mp4" aria-hidden="true" tabindex="-1"></video>}
             {name === 'YouTube' && <Pic src={work('ai-is-taking-over').image} alt="" sizes={small} />}
             {name === 'Photo and video' && <span class="tile"><svg class="finder" viewBox="0 0 160 90" aria-hidden="true"><path d="M20 32V16h16M124 16h16v16M140 58v16h-16M36 74H20V58" /><circle cx="80" cy="45" r="15" /><circle class="rec" cx="126" cy="29" r="4.5" /></svg></span>}

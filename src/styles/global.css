@@ -630,3 +630,16 @@ footer a:focus-visible { outline-color: #fff; }
   *, ::before, ::after { transition: none !important; }
   .chip::after { animation: none; }
 }
+
+/* Websites */
+.hero .intro { max-width: 34em; }
+.sites { padding: 0 var(--edge); display: grid; gap: clamp(56px, 8vw, 120px); }
+.sites article { display: grid; gap: clamp(20px, 3vw, 48px); }
+.sites img { border-radius: 14px; }
+.sites h2 { margin-bottom: 14px; font-size: clamp(2.1rem, 4.2vw, 4rem); }
+.sites .go { margin-top: 22px; }
+.sites .small { max-width: 44em; }
+@media (min-width: 900px) {
+  .sites article { grid-template-columns: 2fr 1fr; align-items: end; }
+  .sites + .rules { grid-template-columns: 1fr 1fr; }
+}
