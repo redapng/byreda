@@ -379,7 +379,7 @@ section[id], div[id] { scroll-margin-top: 32px; }
 .papers h3 { font: 800 clamp(1.05rem, 1.6vw, 1.6rem)/1.12 var(--display); letter-spacing: -0.02em; }
 .papers li:first-child h3 { font-size: clamp(2.2rem, 4.6vw, 4.8rem); letter-spacing: -0.03em; }
 .papers li p { font-size: 1rem; line-height: 1.35; }
-@media (min-width: 900px) { .papers ul { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 1100px) { .papers ul { grid-template-columns: repeat(5, 1fr); } }
 
 /* Quotes on the About page */
 .said { padding: clamp(80px, 14vw, 220px) var(--edge); background: #000; color: #fff; }
