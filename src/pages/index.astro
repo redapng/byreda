@@ -63,7 +63,7 @@ const spare = works.filter((w) => !few.includes(w)).slice(0, 14);
             <span><strong>{name}</strong> {text}</span>
             {name === 'Thumbnails' && <Pic src={work('who-won-the-car').image} alt="" sizes={small} />}
             {name === 'Branding' && <span class="tile"><Logo full /></span>}
-            {name === 'Animation' && <video muted playsinline preload="none" width="560" height="316" poster={still.src} src="/video/peek.mp4" aria-hidden="true" tabindex="-1"></video>}
+            {name === 'Animation' && <video class="peek" muted playsinline preload="none" width="560" height="316" poster={still.src} src="/video/peek.mp4" aria-hidden="true" tabindex="-1"></video>}
             {name === 'YouTube' && <Pic src={work('ai-is-taking-over').image} alt="" sizes={small} />}
             {name === 'Photo and video' && <span class="tile"><svg class="finder" viewBox="0 0 160 90" aria-hidden="true"><path d="M20 32V16h16M124 16h16v16M140 58v16h-16M36 74H20V58" /><circle cx="80" cy="45" r="15" /><circle class="rec" cx="126" cy="29" r="4.5" /></svg></span>}
             {name === 'AI' && <span class="tile split"><Pic src={draft} alt="" sizes={small} /><Pic src={work('seafood-verdict').image} alt="" sizes={small} /></span>}
@@ -116,17 +116,5 @@ const spare = works.filter((w) => !few.includes(w)).slice(0, 14);
 <script>
   import '../scripts/build';
   import '../scripts/clicks';
-
-  // The cartoon plays once each time its line comes into view.
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    new IntersectionObserver(([{ target, isIntersecting }]) => {
-      const clip = target as HTMLVideoElement;
-      if (isIntersecting) clip.play().catch(() => {}); // a phone that saves power keeps the still picture
-      else clip.pause();
-    }, { threshold: 0.9 }).observe(document.querySelector('.doors video')!);
-  }
-
-  // Links sent before the sections moved to their own pages.
-  const moved: Record<string, string> = { '#prices': '/thumbnails#prices', '#services': '/thumbnails#services', '#about': '/about', '#best': '/work/' };
-  if (moved[location.hash]) location.replace(moved[location.hash]);
+  import '../scripts/peek';
 </script>
